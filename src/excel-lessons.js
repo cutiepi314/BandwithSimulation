@@ -15,6 +15,17 @@
       if(next!==null) { event.preventDefault(); tabs[next].click(); tabs[next].focus(); }
     });
   });
+  document.querySelectorAll('[data-copy]').forEach(button=>button.addEventListener('click',async()=>{
+    const source=document.querySelector(button.dataset.copy);
+    const status=button.parentElement.querySelector('.copy-status');
+    if(!source||!status) return;
+    try {
+      await navigator.clipboard.writeText(source.textContent);
+      status.textContent='Vzorec je skopírovaný.';
+    } catch {
+      status.textContent='Kopírovanie sa nepodarilo. Označ vzorec a skopíruj ho ručne.';
+    }
+  }));
   addEventListener('hashchange',()=>showHash(true)); showHash(Boolean(location.hash));
   const themeButtons=[...document.querySelectorAll('[data-theme-choice]')];
   const showTheme=()=>themeButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.themeChoice===(document.documentElement.dataset.theme || 'auto'))));

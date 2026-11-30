@@ -174,7 +174,7 @@ footer { border-top: 1px solid var(--line); margin-top: 35px; padding-block: 20p
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
-.lesson-nav { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:0 0 26px; }
+.lesson-nav { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:0 0 26px; }
 .lesson-nav a { display:grid; gap:4px; padding:16px 18px; color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:10px; text-decoration:none; }
 .lesson-nav a:hover,.lesson-nav a[aria-current=page] { border-color:var(--accent); background:var(--soft); }
 .lesson-nav span { font-size:13px; color:var(--muted); }
@@ -207,6 +207,10 @@ footer { border-top: 1px solid var(--line); margin-top: 35px; padding-block: 20p
 .formula-table code { white-space:nowrap; }
 .formula-table td { vertical-align:middle; }
 .lesson-footer-nav { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-top:26px; }
+.copy-field { display:flex; align-items:center; flex-wrap:wrap; gap:10px; padding:12px 14px; background:var(--surface); border:1px solid var(--line); border-radius:8px; }
+.copy-field code { padding:5px 8px; border-radius:5px; background:var(--bg); font-size:15px; }
+.copy-field button { padding:6px 10px; color:var(--accent-ink); background:var(--accent); border:0; border-radius:6px; font-size:14px; font-weight:700; }
+.copy-status { color:var(--muted); font-size:14px; }
 @media(max-width:650px) {
   .lesson-nav { grid-template-columns:1fr; gap:8px; }
   .lesson-nav a { padding:12px 15px; }

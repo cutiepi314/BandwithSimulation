@@ -72,7 +72,7 @@ const expectedDownloads = {"DAT_LVL0_H05_Vlastna_kalkulacka_cvicenie.xlsx":"9719
   await cdp('Page.navigate',{url:base+'/index.html'});
   await until(()=>evaluate("!!document.querySelector('a.link.excel')"),'home Excel link');
   await click('a.link.excel'); await ready();
-  assert.equal(await evaluate("document.querySelectorAll('.lesson-nav a').length"),3);
+  assert.equal(await evaluate("document.querySelectorAll('.lesson-nav a').length"),4);
   assert.match(await evaluate("document.querySelector('.lesson-nav a[aria-current=page]').textContent"),/1\. hodina/);
   assert.equal(await evaluate("document.querySelectorAll('#cvicenie .step[id^=krok-]').length"),10);
   const h02='excel-formatovanie.html',h05='excel-vlastna-kalkulacka.html';
@@ -170,6 +170,15 @@ const expectedDownloads = {"DAT_LVL0_H05_Vlastna_kalkulacka_cvicenie.xlsx":"9719
   await cdp('Page.navigate',{url:pathToFileURL(path.join(root,h05)).href}); await pageReady('h05');
   await until(()=>evaluate("document.querySelectorAll('#calculator-inputs input').length===3"),'offline calculator');
   await click('[data-preset="31"]'); assert.match(await normalizedResult(),/9,6875pizze/);
+  await cdp('Page.navigate',{url:base+'/excel-vianocne-cvicenie.html#krok-3'}); await pageReady('xmas');
+  assert.equal(await evaluate("document.getElementById('cvicenie').hidden"),false);
+  assert.equal(await evaluate("document.querySelectorAll('#cvicenie .step[id^=krok-]').length"),5);
+  assert.equal(await evaluate("document.querySelector('.copy-field code').textContent"),'=RANDBETWEEN(1,3)');
+  await evaluate("Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async(value)=>{window.__copied=value}}})");
+  await click('[data-copy]');
+  await until(()=>evaluate("document.querySelector('.copy-status').textContent==='Vzorec je skopírovaný.'"),'copy formula');
+  assert.equal(await evaluate('window.__copied'),'=RANDBETWEEN(1,3)');
+  assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth'),true);
   assert.deepEqual(errors,[]);
   console.log('Passed: ordered H01/H02/H05 navigation, preserved first lesson, all new steps and references, 5 images, formatting demo, pizza/coffee/trip recalculation and invalid inputs, independent checklists/reset, 4 downloads identical to supplied originals, keyboard tabs, deep links, light/dark themes, mobile layouts and offline loading. No JS exceptions.');
   console.log('Screenshots: '+output);

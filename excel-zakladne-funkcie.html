@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Excel · 4. hodina · Základné funkcie (SUM, AVERAGE, MIN, MAX, COUNT)</title>
+  <meta name="description" content="Použi rozsahy buniek a základné funkcie SUM, AVERAGE, MIN, MAX a COUNT. Precvič si automatický súčet a vyhodnocovanie tabuliek na štyroch hárkoch.">
+  <script>try { const theme=localStorage.getItem('pvalo-theme'); if(theme==='light'||theme==='dark') document.documentElement.dataset.theme=theme; } catch {}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&amp;family=Source+Sans+3:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+  <link rel="stylesheet" href="src/excel-guide.css">
+  <script defer src="src/excel-lessons.js"></script>
+</head>
+<body data-lesson="h06">
+<div class="wrap">
+  <div class="topline">
+    <a class="back" href="index.html">← Kancelárske aplikácie</a>
+    <div class="theme-switch" role="group" aria-label="Farebný režim">
+      <button type="button" data-theme-choice="auto" aria-pressed="true">◐ Auto</button>
+      <button type="button" data-theme-choice="light" aria-pressed="false">☀ Svetlý</button>
+      <button type="button" data-theme-choice="dark" aria-pressed="false">☾ Tmavý</button>
+    </div>
+  </div>
+  <header class="hero">
+    <div class="eyebrow">Kancelárske aplikácie · 4. hodina · DAT LVL0 H06</div>
+    <h1>Základné funkcie v Exceli</h1>
+    <p class="lede">Keď je údajov priveľa na ručné sčítavanie, pomôžu funkcie <code>SUM</code>, <code>AVERAGE</code>, <code>MIN</code>, <code>MAX</code> a <code>COUNT</code>. Naučíš sa vybrať správnu funkciu, zadať rozsah buniek a overiť, či výsledok dáva zmysel.</p>
+    <ul class="facts">
+      <li>4. hodina Excelu</li>
+      <li>Podklad H06</li>
+      <li>4 hárky v zošite</li>
+      <li>3 pôvodné súbory</li>
+    </ul>
+  </header>
+  <nav class="lesson-nav" aria-label="Hodiny Excelu">
+    <a href="excel-praca-s-datami.html"><span>1. hodina · H01</span><b>Prvé kroky s dátami</b></a>
+    <a href="excel-formatovanie.html"><span>2. hodina · H02</span><b>Formátovanie tabuliek</b></a>
+    <a href="excel-vlastna-kalkulacka.html"><span>3. hodina · H05</span><b>Vlastná kalkulačka</b></a>
+    <a href="excel-zakladne-funkcie.html" aria-current="page"><span>4. hodina · H06</span><b>Základné funkcie</b></a>
+    <a href="excel-vianocne-cvicenie.html"><span>Vianočné cvičenie</span><b>Vianočný stromček</b></a>
+  </nav>
+  <nav class="tabs" role="tablist" aria-label="Materiály k hodine">
+    <button type="button" id="intro-tab" role="tab" data-tab="uvod" aria-controls="uvod" aria-selected="true" tabindex="0">Úvod a ukážky</button>
+    <button type="button" id="exercise-tab" role="tab" data-tab="cvicenie" aria-controls="cvicenie" aria-selected="false" tabindex="-1">Cvičenie krok za krokom</button>
+    <button type="button" id="files-tab" role="tab" data-tab="subory-na-stiahnutie" aria-controls="subory-na-stiahnutie" aria-selected="false" tabindex="-1">Súbory na stiahnutie</button>
+  </nav>
+  <main>
+    <div id="uvod" role="tabpanel" aria-labelledby="intro-tab" tabindex="0">
+      <section class="section">
+        <h2>Funkcia = hotový výpočet nad rozsahom buniek</h2>
+        <p>V predchádzajúcej hodine si písal/a vzorce pre jednotlivé bunky, napríklad <code>=E6+F6</code>. Ak však máš v tabuľke desiatky alebo stovky čísel, nepraktické by bolo vypisovať každú bunku zvlášť. Namiesto toho zadáš <b>názov funkcie</b> a do zátvoriek <b>rozsah buniek</b> oddelený dvojbodkou, napríklad <code>B2:B7</code> (všetky bunky od B2 po B7).</p>
+        <div class="table-scroll">
+          <table class="reference-table">
+            <thead>
+              <tr><th>Čo zisťuješ</th><th>Funkcia</th><th>Príklad zápisu</th><th>Čo vráti</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Súčet</td><td><code>SUM</code></td><td><code>=SUM(B2:B7)</code></td><td>Spočíta všetky čísla v rozsahu.</td></tr>
+              <tr><td>Priemer</td><td><code>AVERAGE</code></td><td><code>=AVERAGE(B2:B7)</code></td><td>Vypočíta aritmetický priemer čísel v rozsahu.</td></tr>
+              <tr><td>Minimum</td><td><code>MIN</code></td><td><code>=MIN(B2:B7)</code></td><td>Nájde najmenšie číslo v rozsahu.</td></tr>
+              <tr><td>Maximum</td><td><code>MAX</code></td><td><code>=MAX(B2:B7)</code></td><td>Nájde najväčšie číslo v rozsahu.</td></tr>
+              <tr><td>Počet čísel</td><td><code>COUNT</code></td><td><code>=COUNT(I6:I41)</code></td><td>Spočíta bunky s číslom; prázdne bunky a text ignoruje.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">
+          <b>Rozsah môže byť stĺpec, riadok aj celá tabuľka</b>
+          <p><code>D4:D15</code> je časť jedného stĺpca, <code>M15:Q15</code> je časť jedného riadka a <code>D5:I14</code> je celý obdĺžnik buniek. Pri každej funkcii najprv skontroluj, ktoré bunky naozaj patria do výpočtu.</p>
+        </div>
+      </section>
+
+      <section class="section" id="ukazka-funkcii">
+        <h2>Vyskúšaj funkciu na rozsahu buniek</h2>
+        <p>Vyber rozsah v stĺpci B (vzdialenosť do školy v km) a prepínaj medzi piatimi základnými funkciami. Všimni si, ako funkcie zaobchádzajú s prázdnou bunkou <code>B8</code>.</p>
+        <div class="calculator-box" id="fn-demo">
+          <div>
+            <p class="why" style="margin:0 0 8px">1. Vyber rozsah buniek:</p>
+            <div class="lesson-tools" role="group" aria-label="Výber rozsahu buniek">
+              <button type="button" data-fn-range="B2:B9" aria-pressed="true">Celý stĺpec <code>B2:B9</code></button>
+              <button type="button" data-fn-range="B2:B5" aria-pressed="false">Horné 4 bunky <code>B2:B5</code></button>
+              <button type="button" data-fn-range="B6:B9" aria-pressed="false">Dolné 4 bunky <code>B6:B9</code></button>
+            </div>
+          </div>
+          <div>
+            <p class="why" style="margin:0 0 8px">2. Vyber funkciu:</p>
+            <div class="lesson-tools" role="group" aria-label="Výber funkcie">
+              <button type="button" data-fn-op="SUM" aria-pressed="true">SUM (súčet)</button>
+              <button type="button" data-fn-op="AVERAGE" aria-pressed="false">AVERAGE (priemer)</button>
+              <button type="button" data-fn-op="MIN" aria-pressed="false">MIN (minimum)</button>
+              <button type="button" data-fn-op="MAX" aria-pressed="false">MAX (maximum)</button>
+              <button type="button" data-fn-op="COUNT" aria-pressed="false">COUNT (počet čísel)</button>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="mini-sheet" aria-label="Ukážková tabuľka vzdialenosti žiakov do školy">
+              <thead>
+                <tr><th></th><th>A · Žiak</th><th>B · Km do školy</th></tr>
+              </thead>
+              <tbody id="fn-demo-body"></tbody>
+            </table>
+          </div>
+          <div id="fn-demo-result" class="calculator-result" role="status" aria-live="polite" aria-atomic="true"></div>
+          <p class="why">Webová ukážka slúži na pochopenie rozsahu a výberu funkcie; v Exceli si vzorce napíšeš do stiahnutého zošita H06.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Automatický súčet (Σ) šetrí prácu</h2>
+        <p>Na karte <b>Domov</b> v skupine <b>Úpravy</b> nájdeš tlačidlo so znakom <b>Σ</b>. Kliknutím na šípku vedľa neho môžeš rýchlo vložiť <b>Suma</b>, <b>Priemer</b>, <b>Počet čísel</b>, <b>Max</b> alebo <b>Min</b>. Excel sám navrhne susedný rozsah buniek — pred stlačením <kbd>Enter</kbd> však rozsah vždy skontroluj, pretože pri čiastočne vyfarbených bunkách ho treba opraviť myšou.</p>
+        <div class="figure-pair">
+          <figure class="lesson-reference">
+            <img src="src/excel-media/h06-autosum-ponuka.png" alt="Rozbaľovacia ponuka tlačidla Automatický súčet so zoznamom Suma, Priemer, Počet čísel, Max a Min." loading="lazy">
+            <figcaption>Domov → Úpravy → šípka pri Σ ponúka päť najpoužívanejších funkcií.</figcaption>
+          </figure>
+          <figure class="lesson-reference">
+            <img src="src/excel-media/h06-autosum-vzorec.png" alt="Ukážka funkcie =SUM(D4:D15) v žltej bunke pod modrým stĺpcom čísel." loading="lazy">
+            <figcaption>Po vložení funkcie Excel zvýrazní navrhovaný rozsah; pred potvrdením ho skontroluj.</figcaption>
+          </figure>
+        </div>
+        <div class="callout warn">
+          <b>Anglické vs. slovenské názvy funkcií</b>
+          <p>V prezentácii aj v tomto návode uvádzame anglické názvy (<code>SUM</code>, <code>AVERAGE</code>, <code>MIN</code>, <code>MAX</code>, <code>COUNT</code>), ktoré používa aj slovenský Excel vo Windows. Ak pracuješ v inom tabuľkovom editore so slovenskými názvami, pomôže tlačidlo <b>Σ</b> alebo ponuka <b>Vložiť funkciu</b>.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Štyri hárky v pracovnom zošite H06</h2>
+        <p>Na prvom hárku si spoločne precvičíš zápis funkcií do žltých buniek vrátane výberu iba modrých buniek. Na druhom hárku vyhodnotíš tabuľku triedy, na treťom časy z behu na telesnej a na štvrtom objavíš funkciu <code>=COUNT</code> na zozname aplikácií.</p>
+        <a class="button next-section" href="#krok-1">Otvoriť celý postup</a>
+      </section>
+    </div>
+
+    <div id="cvicenie" role="tabpanel" aria-labelledby="exercise-tab" tabindex="0" hidden>
+      <div class="layout">
+        <nav class="toc" aria-label="Obsah cvičenia">
+          <h2>Postup práce</h2>
+          <ol>
+            <li><a href="#krok-1"><span class="n">01</span>Stiahni zošit H06 a ulož kópiu</a></li>
+            <li><a href="#krok-2"><span class="n">02</span>Hárok 1: súčet, priemer a modré bunky</a></li>
+            <li><a href="#krok-3"><span class="n">03</span>Hárok 1: najmenšie a najväčšie číslo</a></li>
+            <li><a href="#krok-4"><span class="n">04</span>Hárok 2: otázky o triede</a></li>
+            <li><a href="#krok-5"><span class="n">05</span>Hárok 2: priemer každého stĺpca</a></li>
+            <li><a href="#krok-6"><span class="n">06</span>Hárok 3: beh 6 kôl na telesnej</a></li>
+            <li><a href="#krok-7"><span class="n">07</span>Hárok 4: platené aplikácie a COUNT</a></li>
+            <li><a href="#krok-8"><span class="n">08</span>Kontrola zmyslu výsledkov a uloženie</a></li>
+            <li><a href="#kontrola"><span class="n">✓</span>Kontrolný zoznam</a></li>
+          </ol>
+        </nav>
+
+        <div class="content">
+          <section class="step" id="krok-1">
+            <div class="section-title">
+              <span class="step-no">01</span>
+              <div>
+                <h2>Stiahni zošit H06 a ulož kópiu</h2>
+                <p class="why">Všetky štyri úlohy vypracuješ priamo vo vlastnej kópii pracovného zošita.</p>
+              </div>
+            </div>
+            <ol class="actions">
+              <li>V záložke <a href="#subory-na-stiahnutie">Súbory na stiahnutie</a> stiahni <b>Pracovný zošit H06</b>. Otvor ho v Exceli a cez <b>Súbor → Uložiť ako</b> ulož vlastnú kópiu, napríklad <code>Priezvisko_Zakladne_funkcie.xlsx</code>.</li>
+              <li>Prezri si všetky štyri záložky hárkov v spodnej lište: <b>Hárok</b> (prvá spoločná úloha), <b>Hárok 2</b> (tabuľka žiakov), <b>Hárok 3</b> (beh na telesnej) a <b>Hárok 4</b> (mobilné aplikácie).</li>
+              <li>Do výsledkových buniek vždy zapisuj funkciu začínajúcu znakom <code>=</code>, nikdy neprepisuj výsledok z kalkulačky. Po potvrdení klávesom <kbd>Enter</kbd> skontroluj, či výsledok zodpovedá číslam v tabuľke.</li>
+            </ol>
+          </section>
+
+          <section class="step" id="krok-2">
+            <div class="section-title">
+              <span class="step-no">02</span>
+              <div>
+                <h2>Hárok 1: súčet, priemer a výber iba modrých buniek</h2>
+                <p class="why">Spoločné precvičovanie · úlohy 1 až 4 · žlté bunky D16, G16, J16 a M16.</p>
+              </div>
+            </div>
+            <ol class="actions">
+              <li>Klikni do žltej bunky <code>D16</code> vedľa popisu „1. Súčet:“. Zapíš <code>=SUM(D4:D15)</code> (alebo klikni na <b>Σ → Suma</b> a potvrď navrhovaný rozsah <code>D4:D15</code>). Kontrola: <b>120</b>.</li>
+              <li>Klikni do <code>G16</code> vedľa „2. Priemer:“. Vlož <code>=AVERAGE(G4:G15)</code> alebo použi <b>Σ → Priemer</b>. Kontrola: <b>3 984,83</b>.</li>
+              <li>V úlohe <b>3. Súčet iba modrých</b> (bunka <code>J16</code>) daj pozor: modrou farbou sú podfarbené iba bunky <code>J4:J9</code>, zatiaľ čo <code>J10:J15</code> sú biele. Ak použiješ tlačidlo <b>Σ</b>, Excel navrhne celý stĺpec — myšou uprav rozsah iba na <code>J4:J9</code>. Kontrola: <b>24 297</b>.</li>
+              <li>V úlohe <b>4. Priemer iba modrých</b> (bunka <code>M16</code>) sú čísla zapísané vodorovne v riadku 15 (<code>M15:X15</code>), pričom modré sú iba bunky <code>M15:Q15</code>. Do <code>M16</code> zapíš <code>=AVERAGE(M15:Q15)</code>. Kontrola: <b>6,6</b>.</li>
+            </ol>
+            <div class="table-scroll">
+              <table class="formula-table">
+                <thead>
+                  <tr><th>Úloha</th><th>Žltá bunka</th><th>Funkcia</th><th>Kontrola</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>1. Súčet</td><td><code>D16</code></td><td><code>=SUM(D4:D15)</code></td><td>120</td></tr>
+                  <tr><td>2. Priemer</td><td><code>G16</code></td><td><code>=AVERAGE(G4:G15)</code></td><td>3 984,83</td></tr>
+                  <tr><td>3. Súčet iba modrých</td><td><code>J16</code></td><td><code>=SUM(J4:J9)</code></td><td>24 297</td></tr>
+                  <tr><td>4. Priemer iba modrých</td><td><code>M16</code></td><td><code>=AVERAGE(M15:Q15)</code></td><td>6,6</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout">
+              <b>Pozor na poradie stĺpcov oproti obrázku v prezentácii</b>
+              <p>V prezentácii sú v náhľade stĺpce 1 a 2 vymenené oproti pracovnému zošitu. Riaď sa bunkami a číslami priamo vo svojom zošite H06: v <code>D4:D15</code> sú menšie čísla (15 až 14) a v <code>G4:G15</code> štvorciferné čísla.</p>
+            </div>
+          </section>
+
+          <section class="step" id="krok-3">
+            <div class="section-title">
+              <span class="step-no">03</span>
+              <div>
+                <h2>Hárok 1: najmenšie a najväčšie číslo</h2>
+                <p class="why">Úlohy 5 a 6 v dolnej časti prvého hárka · žlté bunky D31 a G31.</p>
+              </div>
+            </div>
+            <ol class="actions">
+              <li>Posuň sa nižšie k riadkom 19 až 31. V stĺpcoch D a G sú dvanásťprvkové zoznamy päťciferných čísel, ktoré sa líšia len v posledných čísliciach — ručne by sa hľadali pomaly.</li>
+              <li>Do žltej bunky <code>D31</code> („5. Najmenšie číslo“) napíš <code>=MIN(D19:D30)</code> alebo zvoľ <b>Σ → Min</b> a potvrď rozsah <code>D19:D30</code>. Kontrola: <b>18 562</b>.</li>
+              <li>Do žltej bunky <code>G31</code> („6. Najväčšie číslo“) napíš <code>=MAX(G19:G30)</code> alebo zvoľ <b>Σ → Max</b>. Kontrola: <b>18 859</b>.</li>
+            </ol>
+            <div class="table-scroll">
+              <table class="formula-table">
+                <thead>
+                  <tr><th>Úloha</th><th>Žltá bunka</th><th>Funkcia</th><th>Kontrola</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>5. Najmenšie číslo</td><td><code>D31</code></td><td><code>=MIN(D19:D30)</code></td><td>18 562</td></tr>
+                  <tr><td>6. Najväčšie číslo</td><td><code>G31</code></td><td><code>=MAX(G19:G30)</code></td><td>18 859</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="step" id="krok-4">
+            <div class="section-title">
+              <span class="step-no">04</span>
+              <div>
+                <h2>Hárok 2: odpovede na otázky o triede</h2>
+                <p class="why">Samostatná práca · tabuľka žiakov v C5:I15 · otázky 1 až 5, 7 a 8.</p>
+              </div>
+            </div>
+            <ol class="actions">
+              <li>Prepni na <b>Hárok 2</b>. Prezri si hlavičku tabuľky v riadku 5: stĺpec <code>D</code> je <b>Výška</b>, <code>E</code> je <b>Vek</b>, <code>F</code> je <b>Vzdialenosť od školy</b>, <code>G</code> sú <b>Výsledky monitoru</b>, <code>H</code> je <b>Známka z INF</b> a <code>I</code> je <b>Vreckové</b>.</li>
+              <li>Pri každej otázke najprv urči správny stĺpec (riadky <b>6 až 15</b>) a potom vhodnú funkciu (<code>SUM</code>, <code>AVERAGE</code>, <code>MIN</code> alebo <code>MAX</code>). Funkciu zapíš do pripravenej farebnej bunky na konci riadka s otázkou.</li>
+              <li>Pri otázkach <b>5 (Kto je najnižší?)</b> a <b>7 (Kto má najväčšie vreckové?)</b> nájdi najprv najmenšiu alebo najväčšiu hodnotu funkciou <code>MIN</code> / <code>MAX</code> a vedľa bunky (alebo pri vysvetlení) over meno žiaka v tabuľke.</li>
+              <li>Pri otázke <b>8 („priemer všetkých čísel z predchádzajúcej otázky“)</b> ide o priemer stĺpca <b>Vreckové</b>, teda <code>=AVERAGE(I6:I15)</code>.</li>
+            </ol>
+            <div class="table-scroll">
+              <table class="formula-table">
+                <thead>
+                  <tr><th>Otázka</th><th>Bunka</th><th>Funkcia</th><th>Kontrola</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>1. Priemerná výška žiakov</td><td><code>P4</code></td><td><code>=AVERAGE(D6:D15)</code></td><td>163</td></tr>
+                  <tr><td>2. Koľko majú spolu rokov</td><td><code>P6</code></td><td><code>=SUM(E6:E15)</code></td><td>150</td></tr>
+                  <tr><td>3. Priemerná známka z INF</td><td><code>P9</code></td><td><code>=AVERAGE(H6:H15)</code></td><td>2,8</td></tr>
+                  <tr><td>4. Spoločné vreckové</td><td><code>S12</code></td><td><code>=SUM(I6:I15)</code></td><td>496</td></tr>
+                  <tr><td>5. Kto je najnižší?</td><td><code>N15</code></td><td><code>=MIN(D6:D15)</code></td><td>144 (Benjamín)</td></tr>
+                  <tr><td>7. Kto má najväčšie vreckové?</td><td><code>O21</code></td><td><code>=MAX(I6:I15)</code></td><td>91 (Alica)</td></tr>
+                  <tr><td>8. Priemer stĺpca z otázky 7</td><td><code>Q24</code></td><td><code>=AVERAGE(I6:I15)</code></td><td>49,6</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="step" id="krok-5">
+            <div class="section-title">
+              <span class="step-no">05</span>
+              <div>
+                <h2>Hárok 2: priemer každého stĺpca v riadku 16</h2>
+                <p class="why">Otázka 6 na Hárku 2 · bunky D16 až I16 vedľa popisu „Priemer“ v C16.</p>
+              </div>
+            </div>
+            <ol class="actions">
+              <li>Do bunky <code>D16</code> napíš <code>=AVERAGE(D6:D15)</code> pre priemernú výšku.</li>
+              <li>Rovnakým spôsobom doplň priemery do <code>E16</code> až <code>I16</code> — alebo chyť <b>zelený štvorček v pravom dolnom rohu bunky D16</b> a potiahni ho doprava až po <code>I16</code>. Excel automaticky upraví písmená stĺpcov.</li>
+              <li>V bunke <code>G16</code> (monitor) je hodnota uložená ako desatinný podiel (približne <code>0,5415</code>). Ak bunku naformátuješ ako <b>Percentá</b>, zobrazí sa <b>54,15 %</b>.</li>
+            </ol>
+            <div class="table-scroll">
+              <table class="formula-table">
+                <thead>
+                  <tr><th>Stĺpec</th><th>Bunka</th><th>Funkcia</th><th>Kontrola</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Výška</td><td><code>D16</code></td><td><code>=AVERAGE(D6:D15)</code></td><td>163</td></tr>
+                  <tr><td>Vek</td><td><code>E16</code></td><td><code>=AVERAGE(E6:E15)</code></td><td>15</td></tr>
+                  <tr><td>Vzdialenosť</td><td><code>F16</code></td><td><code>=AVERAGE(F6:F15)</code></td><td>29,6</td></tr>
+                  <tr><td>Monitor</td><td><code>G16</code></td><td><code>=AVERAGE(G6:G15)</code></td><td>0,5415 (54,15 %)</td></tr>
+                  <tr><td>Známka z INF</td><td><code>H16</code></td><td><code>=AVERAGE(H6:H15)</code></td><td>2,8</td></tr>
+                  <tr><td>Vreckové</td><td><code>I16</code></td><td><code>=AVERAGE(I6:I15)</code></td><td>49,6</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="step" id="krok-6">
+            <div class="section-title">
+              <span class="step-no">06</span>
+              <div>
+                <h2>Hárok 3: beh 6 kôl na telesnej</h2>
+                <p class="why">Časy 10 žiakov v sekundách sú v D5:I14 · kratší čas znamená rýchlejší beh.</p>
+              </div>
+            </div>
+            <ol class="actions">
+              <li>Prepni na <b>Hárok 3</b>. Na odpovede pod tabuľkou (riadky 18 až 28) použi voľné bunky priamo pod otázkami alebo vedľa nich. Pre otázky 4 a 5 si pomôž pomocným riadkom <code>D15:I15</code> a pomocným stĺpcom <code>J5:J14</code>.</li>
+              <li><b>Otázka 1 (Alica dokopy):</b> sčítaj jej riadok 5: <code>=SUM(D5:I5)</code>. Vyjde <b>800 s</b>.</li>
+              <li><b>Otázka 2 (Benjamín vs. Frederika):</b> spočítaj <code>=SUM(D6:I6)</code> pre Benjamína (<b>708 s</b>) a <code>=SUM(D10:I10)</code> pre Frederiku (<b>649 s</b>). Rýchlejšia bola <b>Frederika</b>, lebo mala kratší čas.</li>
+              <li><b>Otázka 3 (priemer 3. kola):</b> 3. kolo je stĺpec F, teda <code>=AVERAGE(F5:F14)</code>. Vyjde <b>121,2 s</b>.</li>
+              <li><b>Otázka 4 (najrýchlejšie kolo v priemere):</b> do pomocného riadka <code>D15:I15</code> vypočítaj priemer každého kola (<code>=AVERAGE(D5:D14)</code> až <code>=AVERAGE(I5:I14)</code>). Funkcia <code>=MIN(D15:I15)</code> ukáže najkratší priemerný čas <b>94,8 s</b> — bolo to <b>4. kolo</b>.</li>
+              <li><b>Otázka 5 (najrýchlejší žiak v 6 kolách):</b> do pomocného stĺpca <code>J5:J14</code> doplň celkový čas každého žiaka (<code>=SUM(D5:I5)</code> a potiahni po <code>J14</code>). Funkcia <code>=MIN(J5:J14)</code> nájde <b>602 s</b> — najrýchlejšia bola <b>Dajana</b>.</li>
+              <li><b>Otázka 6 (priemer všetkých časov):</b> zadaj naraz celý obdĺžnik 60 časov: <code>=AVERAGE(D5:I14)</code>. Kontrola: <b>121,62 s</b>.</li>
+            </ol>
+            <div class="table-scroll">
+              <table class="formula-table">
+                <thead>
+                  <tr><th>Otázka</th><th>Odporúčaný výpočet</th><th>Kontrola</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>1. Alica všetkých 6 kôl</td><td><code>=SUM(D5:I5)</code></td><td>800 s</td></tr>
+                  <tr><td>2. Benjamín vs. Frederika</td><td><code>=SUM(D6:I6)</code> a <code>=SUM(D10:I10)</code></td><td>708 s vs. 649 s → Frederika</td></tr>
+                  <tr><td>3. Priemer 3. kola</td><td><code>=AVERAGE(F5:F14)</code></td><td>121,2 s</td></tr>
+                  <tr><td>4. Najrýchlejšie kolo v priemere</td><td>Priemery v <code>D15:I15</code> + <code>=MIN(D15:I15)</code></td><td>94,8 s → 4. kolo</td></tr>
+                  <tr><td>5. Najrýchlejší žiak</td><td>Súčty v <code>J5:J14</code> + <code>=MIN(J5:J14)</code></td><td>602 s → Dajana</td></tr>
+                  <tr><td>6. Priemer všetkých časov</td><td><code>=AVERAGE(D5:I14)</code></td><td>121,62 s</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout warn">
+              <b>Najrýchlejší = najmenší čas (MIN, nie MAX)</b>
+              <p>Pri behu vyhráva ten, kto zabehol trasu za najkratší čas. Preto pri otázkach 4 a 5 hľadáš <b>minimum</b>, nie maximum.</p>
+            </div>
+          </section>
+
+          <section class="step" id="krok-7">
+            <div class="section-title">
+              <span class="step-no">07</span>
+              <div>
+                <h2>Hárok 4: platené aplikácie a funkcia COUNT</h2>
+                <p class="why">Objav funkciu =COUNT v tabuľke mobilných aplikácií · žltá bunka F3.</p>
+              </div>
+            </div>
+            <ol class="actions">
+              <li>Prepni na <b>Hárok 4</b>. V riadkoch <b>6 až 41</b> je 36 mobilných aplikácií. V stĺpci <code>H</code> (Typ) je buď <i>Free</i> alebo <i>Paid</i>; pri platených aplikáciách je v stĺpci <code>I</code> (Cena) zapísané číslo, pri bezplatných je bunka prázdna.</li>
+              <li>Do žltej bunky <code>F3</code> vedľa „Počet platených aplikácií:“ napíš <code>=COUNT(I6:I41)</code> a potvrď <kbd>Enter</kbd>. (Rovnaký výsledok dá aj zápis <code>=COUNT(I:I)</code>.)</li>
+              <li>Výsledok je <b>18</b>. Funkcia <code>COUNT</code> totiž spočíta iba bunky, ktoré obsahujú <b>číslo</b> — prázdne bunky aj texty (ako hlavičku „Cena“) automaticky preskočí.</li>
+              <li>Zamysli sa nad druhou časťou zadania: <i>Kde sa takáto funkcia zíde?</i> Napríklad keď máš stovky záznamov a potrebuješ rýchlo zistiť, koľko položiek má zadanú cenu, koľko žiakov odovzdalo bodovaný test alebo koľko dní bolo namerané číslo.</li>
+            </ol>
+            <div class="table-scroll">
+              <table class="formula-table">
+                <thead>
+                  <tr><th>Žltá bunka</th><th>Funkcia</th><th>Kontrola</th><th>Význam</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>F3</code></td><td><code>=COUNT(I6:I41)</code></td><td>18</td><td>počet aplikácií, ktoré majú v stĺpci Cena číslo</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="step" id="krok-8">
+            <div class="section-title">
+              <span class="step-no">08</span>
+              <div>
+                <h2>Skontroluj zmysel výsledkov a ulož zošit</h2>
+                <p class="why">Dobrý zvyk z hodiny: každé číslo porovnaj s dátami, z ktorých vzniklo.</p>
+              </div>
+            </div>
+            <ol class="actions">
+              <li>Prejdi všetky štyri hárky a klikni do výsledkových buniek. V riadku vzorcov musí byť funkcia začínajúca <code>=</code>, nie ručne vpísané číslo.</li>
+              <li>Pri každom priemere over, či leží medzi najmenšou a najväčšou hodnotou rozsahu. Napríklad priemerná výška 163 cm je medzi 144 cm a 189 cm — výsledok dáva zmysel.</li>
+              <li>Na prvom hárku ešte raz skontroluj, že úlohy 3 a 4 zahŕňajú naozaj iba modré bunky (<code>J4:J9</code> a <code>M15:Q15</code>).</li>
+              <li>Ulož zošit pomocou <kbd>Ctrl</kbd> + <kbd>S</kbd> a odovzdaj ho podľa pokynu učiteľa.</li>
+            </ol>
+          </section>
+
+          <section class="step" id="kontrola">
+            <h2>Kontrolný zoznam</h2>
+            <div class="checklist" data-lesson-checklist>
+              <div class="check-header">
+                <div class="progress" aria-hidden="true"><span id="check-progress"></span></div>
+                <span class="check-count" id="check-count" role="status">0 / 7</span>
+                <button type="button" class="reset" id="reset-checks">Zrušiť odškrtnutie</button>
+              </div>
+              <label><input type="checkbox" data-check="step-1"><span>Mám uloženú vlastnú kópiu pracovného zošita H06.</span></label>
+              <label><input type="checkbox" data-check="step-2"><span>Na Hárku 1 mám doplnené všetkých 6 žltých buniek vrátane úloh iba z modrých buniek.</span></label>
+              <label><input type="checkbox" data-check="step-3"><span>Na Hárku 2 som vybral/a správne stĺpce aj funkcie pre otázky 1 až 8.</span></label>
+              <label><input type="checkbox" data-check="step-4"><span>V riadku 16 na Hárku 2 mám vypočítané priemery všetkých šiestich stĺpcov.</span></label>
+              <label><input type="checkbox" data-check="step-5"><span>Na Hárku 3 som pri rýchlosti použil/a MIN a pri všetkých časoch obdĺžnikový rozsah D5:I14.</span></label>
+              <label><input type="checkbox" data-check="step-6"><span>Na Hárku 4 som pomocou =COUNT zistil/a počet platených aplikácií (18).</span></label>
+              <label><input type="checkbox" data-check="step-7"><span>Skontroloval/a som riadok vzorcov, logiku výsledkov a zošit som uložil/a.</span></label>
+            </div>
+            <p class="why">Odškrtnutie sa ukladá iba v tomto prehliadači. Neupravuje pracovný zošit ani neposiela údaje na server.</p>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <section id="subory-na-stiahnutie" role="tabpanel" aria-labelledby="files-tab" tabindex="0" hidden>
+      <h2>Podklady na stiahnutie</h2>
+      <p class="download-intro">Stiahni pracovný zošit a pracuj vo vlastnej kópii. Všetky tri súbory sú pôvodné dodané podklady k hodine H06; ukážka na tejto stránke ich nemení.</p>
+      <ul class="download-list">
+        <li>
+          <article class="download-card">
+            <span class="file-meta">XLSX · 149 kB</span>
+            <h3>Pracovný zošit H06</h3>
+            <p>Štyri hárky na precvičenie funkcií SUM, AVERAGE, MIN, MAX a COUNT.</p>
+            <a class="button" href="downloads/DAT_LVL0_H06_Praca_s_datami_zakladne_funkcie_cvicenie.xlsx" download="DAT_LVL0_H06_Praca_s_datami_zakladne_funkcie_cvicenie.xlsx" aria-label="Stiahnuť Pracovný zošit H06 (XLSX)">Stiahnuť XLSX</a>
+          </article>
+        </li>
+        <li>
+          <article class="download-card">
+            <span class="file-meta">PPTX · 3,6 MB</span>
+            <h3>Prezentácia H06 – úvod</h3>
+            <p>Výklad k rozsahom buniek, základným funkciám, automatickému súčtu a záverečné otázky.</p>
+            <a class="button" href="downloads/DAT_LVL0_H06_Praca_s_datami_zakladne_funkcie.pptx" download="DAT_LVL0_H06_Praca_s_datami_zakladne_funkcie.pptx" aria-label="Stiahnuť Prezentácia H06 úvod (PPTX)">Stiahnuť PPTX</a>
+          </article>
+        </li>
+        <li>
+          <article class="download-card">
+            <span class="file-meta">PPTX · 2,3 MB</span>
+            <h3>Prezentácia H06 – cvičenie</h3>
+            <p>Stručný prehľad zápisu funkcií, automatického súčtu a zadanie práce na hárkoch 1 až 4.</p>
+            <a class="button" href="downloads/DAT_LVL0_H06_Praca_s_datami_zakladne_funkcie_cvicenie.pptx" download="DAT_LVL0_H06_Praca_s_datami_zakladne_funkcie_cvicenie.pptx" aria-label="Stiahnuť Prezentácia H06 cvičenie (PPTX)">Stiahnuť PPTX</a>
+          </article>
+        </li>
+      </ul>
+      <a class="button" href="#krok-1">Otvoriť postup cvičenia</a>
+    </section>
+
+    <nav class="lesson-footer-nav" aria-label="Ďalšie hodiny">
+      <a href="excel-vlastna-kalkulacka.html">3. hodina: Vlastná kalkulačka</a>
+      <a href="excel-vianocne-cvicenie.html">Vianočné cvičenie: Vianočný stromček</a>
+    </nav>
+  </main>
+
+  <footer>
+    <div class="sources">
+      <b>Podklady k hodine</b>
+      <p>Dodané materiály DAT LVL0 H06 „Práca s dátami – základné funkcie“. Postup vychádza z prezentácií a pracovného zošita. Pôvodné súbory nájdeš v záložke <a href="#subory-na-stiahnutie">Súbory na stiahnutie</a>.</p>
+      <p>Ovládanie opisuje počítačový Excel vo Windows. Názvy položiek sa môžu mierne líšiť podľa verzie.</p>
+    </div>
+    <p>pvalo.site · Excel pre začiatočníkov</p>
+  </footer>
+</div>
+</body>
+</html>

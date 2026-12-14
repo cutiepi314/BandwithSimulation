@@ -98,6 +98,51 @@
     presets.addEventListener('click',event=>{const button=event.target.closest('[data-preset]'); if(button){inputs.querySelector('input').value=button.dataset.preset; calculate();}});
     selector.addEventListener('change',showCalculator); showCalculator();
   }
+  const fnDemo=document.getElementById('fn-demo');
+  if(fnDemo) {
+    const data=[
+      {row:2,name:'Nina',val:2.5},
+      {row:3,name:'Drahoš',val:1.9},
+      {row:4,name:'Lea',val:6.1},
+      {row:5,name:'Miro',val:4.2},
+      {row:6,name:'Peťo',val:12.8},
+      {row:7,name:'Kamila',val:2.4},
+      {row:8,name:'Verča',val:null},
+      {row:9,name:'Dominik',val:0.8}
+    ];
+    const ranges={'B2:B9':[2,9],'B2:B5':[2,5],'B6:B9':[6,9]};
+    const fnInfo={
+      SUM:{sk:'Súčet',desc:'Spočíta všetky čísla v označenom rozsahu.',calc:a=>a.reduce((x,y)=>x+y,0),unit:'km'},
+      AVERAGE:{sk:'Priemer',desc:'Vypočíta aritmetický priemer čísel v rozsahu (prázdnu bunku ignoruje).',calc:a=>a.reduce((x,y)=>x+y,0)/a.length,unit:'km'},
+      MIN:{sk:'Minimum',desc:'Nájde najmenšie číslo v označenom rozsahu.',calc:a=>Math.min(...a),unit:'km'},
+      MAX:{sk:'Maximum',desc:'Nájde najväčšie číslo v označenom rozsahu.',calc:a=>Math.max(...a),unit:'km'},
+      COUNT:{sk:'Počet čísel',desc:'Spočíta, koľko buniek v rozsahu obsahuje číslo (prázdnu bunku B8 nepočíta).',calc:a=>a.length,unit:'buniek s číslom'}
+    };
+    let currentRange='B2:B9', currentFn='SUM';
+    const tbody=document.getElementById('fn-demo-body');
+    const out=document.getElementById('fn-demo-result');
+    const rangeBtns=[...fnDemo.querySelectorAll('[data-fn-range]')];
+    const fnBtns=[...fnDemo.querySelectorAll('[data-fn-op]')];
+    const fmt=n=>n.toLocaleString('sk-SK',{maximumFractionDigits:2});
+    function renderFnDemo() {
+      const [r1,r2]=ranges[currentRange];
+      const selected=data.filter(d=>d.row>=r1&&d.row<=r2);
+      const nums=selected.map(d=>d.val).filter(v=>v!==null);
+      tbody.innerHTML=data.map(d=>{
+        const inRange=d.row>=r1&&d.row<=r2;
+        const valTxt=d.val===null?'<span style="color:var(--muted);font-style:italic">prázdna</span>':fmt(d.val);
+        return '<tr><th>'+d.row+'</th><td>'+d.name+'</td><td class="'+(inRange?'selected':'')+'" style="padding:5px 10px;text-align:right;font-family:var(--mono)">'+valTxt+'</td></tr>';
+      }).join('');
+      const info=fnInfo[currentFn];
+      const res=info.calc(nums);
+      out.innerHTML='<div class="calculator-output-row"><span>'+info.sk+' · <code>='+currentFn+'('+currentRange+')</code><small>'+info.desc+'</small></span><b>'+fmt(res)+' '+info.unit+'</b></div>';
+      rangeBtns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.fnRange===currentRange)));
+      fnBtns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.fnOp===currentFn)));
+    }
+    rangeBtns.forEach(b=>b.addEventListener('click',()=>{currentRange=b.dataset.fnRange; renderFnDemo();}));
+    fnBtns.forEach(b=>b.addEventListener('click',()=>{currentFn=b.dataset.fnOp; renderFnDemo();}));
+    renderFnDemo();
+  }
   const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
     const panel=entry.target.closest('[role=tabpanel]');
     if(!entry.isIntersecting||panel?.hidden) return;

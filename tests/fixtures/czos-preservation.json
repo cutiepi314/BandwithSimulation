@@ -42,6 +42,9 @@
     "whoami",
     "hostname",
     "tasklist",
+    "tasklist /FI \"IMAGENAME eq Notepad.exe\"",
+    "taskkill /PID VLASTNE_PID",
+    "tasklist /FI \"PID eq VLASTNE_PID\"",
     "netstat -ano",
     "Get-FileHash -Path santa_A.txt,santa_B.txt,santa_C.txt"
   ],

@@ -40,7 +40,7 @@ li { margin-bottom: 8px; }
 button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 11px 18px; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); color: var(--text); font: 700 .88rem/1.5 var(--body); cursor: pointer; }
 button:hover { border-color: var(--gold); }
 button:disabled { opacity: .65; cursor: default; }
-:is(a,button,summary,input):focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+:is(a,button,summary,input,textarea):focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
 .site-nav { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 16px; padding: 23px 0; border-bottom: 1px solid var(--line); }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 700; }
 .brand svg { width: 30px; height: 30px; color: var(--gold); }
@@ -55,9 +55,13 @@ button:disabled { opacity: .65; cursor: default; }
 .subtitle { font-size: .78rem; color: var(--gold); }
 .hero-copy > p { color: var(--muted); }
 .hero-copy > p:first-of-type { font-size: 1.08rem; color: var(--text); }
-.hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 22px; margin-top: 25px; }
-.hero-actions button { background: var(--red); border-color: var(--red); color: white; padding: 13px 20px; }
+.hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 18px; margin-top: 25px; }
+.hero-actions button[onclick="startGame(this)"] { background: var(--red); border-color: var(--red); color: white; padding: 13px 20px; }
+#restartGame { background: var(--panel); border-color: var(--line); color: var(--text); padding: 11px 16px; }
 .hero-actions a { font-size: .86rem; }
+.save-status { margin: 14px 0 0; font-size: .8rem; color: var(--muted); max-width: 54ch; }
+.gift-vault.is-open { border-color: var(--gold); box-shadow: inset 0 0 0 5px #214e45,8px 10px 0 var(--shadow); }
+.gift-vault.is-open .vault-seal { background: #23594f; border-color: #e0b779; color: #edf5f2; }
 .gift-vault { position: relative; isolation: isolate; margin: 35px 5px 16px; padding: 30px 24px 25px; border: 3px solid #d5b27b; border-radius: 13px; background: #8d3043; box-shadow: inset 0 0 0 5px #4f2434,8px 10px 0 var(--shadow); text-align: center; color: #fff3da; }
 .gift-vault::before { content: ""; position: absolute; z-index: -1; left: calc(50% - 23px); top: 0; bottom: 0; width: 46px; background: #b8955d; box-shadow: inset 3px 0 #f1d9a780,inset -3px 0 #765b39; }
 .gift-bow { position: absolute; left: calc(50% - 49px); top: -34px; width: 98px; height: 37px; border: 8px solid #d5b27b; border-radius: 50%; transform: rotate(-8deg); }
@@ -182,6 +186,65 @@ html[data-snow="off"] #snowflakes { display: none; }
 }
 
 .victory-title { color:var(--gold); }
+.mission-map { padding: 24px 28px; }
+.mission-map-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 16px; }
+.mission-map-head h2 { margin: 0; font-size: 1.35rem; }
+.mission-map-head p { margin: 0; font-size: .86rem; color: var(--muted); }
+.mission-stops { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.mission-stop { display: grid; gap: 6px; width: 100%; justify-content: stretch; justify-items: start; text-align: left; padding: 13px 15px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--text); font-weight: 400; }
+.mission-stop[data-state="locked"] { border-style: dashed; background: transparent; color: var(--muted); opacity: .78; }
+.mission-stop[data-state="available"] { border-color: var(--gold); }
+.mission-stop[data-state="complete"] { border-color: var(--success); }
+.mission-stop[aria-current="step"] { border: 2px solid var(--gold); box-shadow: inset 4px 0 var(--gold); }
+.stop-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; font-size: .74rem; }
+.stop-num { font-weight: 700; color: var(--gold); letter-spacing: .04em; }
+.mission-stop[data-state="locked"] .stop-num { color: var(--muted); }
+.stop-status { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; padding: 2px 7px; border-radius: 4px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); }
+.mission-stop[data-state="locked"] .stop-status::before { content: "🔒"; font-size: .72rem; }
+.mission-stop[data-state="available"] .stop-status { border-color: var(--gold); color: var(--gold); }
+.mission-stop[data-state="available"] .stop-status::before { content: "▸"; }
+.mission-stop[data-state="complete"] .stop-status { border-color: var(--success); color: var(--success); }
+.mission-stop[data-state="complete"] .stop-status::before { content: "✓"; }
+.stop-title { font-weight: 700; font-size: .9rem; line-height: 1.3; }
+.stop-topic { font-size: .78rem; color: var(--muted); }
+.continue-mission { margin-top: 16px; background: var(--green); border-color: var(--success); color: #edf5f2; }
+.continue-mission:hover { border-color: var(--gold); }
+.tree-gift { display: grid; grid-template-columns: minmax(260px, 380px) minmax(0, 1fr); gap: 28px; align-items: center; text-align: left; margin: 30px auto; max-width: 920px; }
+.tree-stage { position: relative; width: 100%; max-width: 380px; aspect-ratio: 4 / 5; margin: 0 auto; border-radius: 10px; border: 1px solid var(--line); background: radial-gradient(circle at 50% 24%, #1e4b52 0%, #0d232b 76%); overflow: hidden; box-shadow: inset 0 0 0 1px #e0b77928, 0 8px 22px var(--shadow); }
+.tree-svg { display: block; width: 100%; height: 100%; }
+.ornament { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); width: 46px; height: 46px; min-height: 46px; padding: 0; border-radius: 50%; border: 2px solid #f4dfba; background: radial-gradient(circle at 33% 28%, #ffffff66 0%, transparent 46%), var(--bauble, #b93f54); color: #fff8ec; font: 700 .95rem/1 var(--body); box-shadow: 0 4px 10px #06141a85; transition: transform .18s ease, box-shadow .18s ease; }
+.ornament::before { content: ""; position: absolute; top: -7px; left: 50%; transform: translateX(-50%); width: 12px; height: 6px; border-radius: 2px 2px 0 0; background: #e0b779; border: 1px solid #8a6a35; }
+.ornament:hover { border-color: #fff6dc; transform: translate(-50%, -50%) scale(1.08); }
+.ornament[data-opened="true"]::after { content: "✓"; position: absolute; right: -4px; bottom: -4px; width: 19px; height: 19px; display: grid; place-items: center; border-radius: 50%; background: #e0b779; color: #16292d; font-size: .7rem; font-weight: 700; border: 1.5px solid #16292d; }
+.ornament[aria-pressed="true"] { border-color: #fff8df; box-shadow: 0 0 0 4px #e0b779, 0 0 20px #e0b77999; transform: translate(-50%, -50%) scale(1.12); z-index: 2; }
+.ornament:focus-visible { z-index: 3; }
+.ornament-panel { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--gold); border-radius: 7px; padding: 24px 26px; text-align: left; }
+.ornament-counter { display: inline-block; margin-bottom: 12px; padding: 4px 10px; border-radius: 4px; border: 1px solid var(--line); background: var(--panel); color: var(--gold); font-size: .8rem; font-weight: 700; }
+.ornament-panel h3 { margin: 0 0 12px; font-size: 1.35rem; color: var(--text); }
+#victory .ornament-panel p { margin-inline: 0; max-width: 56ch; }
+.ornament-complete { margin-top: 16px; padding: 13px 16px; border: 1px solid var(--success); border-radius: 5px; background: var(--panel); color: var(--success); font-weight: 700; font-size: .92rem; }
+.ornament-hint { margin-top: 16px; font-size: .8rem; color: var(--muted); }
+.report-panel h2 { margin-bottom: 12px; }
+.report-form { display: grid; gap: 18px; max-width: 72ch; margin-top: 20px; }
+.report-field { display: grid; gap: 7px; }
+.report-field label { font-weight: 700; font-size: .93rem; color: var(--text); }
+.report-field input, .report-field textarea { width: 100%; padding: 11px 14px; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); color: var(--text); font: inherit; line-height: 1.5; }
+.report-field textarea { resize: vertical; min-height: 86px; }
+.report-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.report-submit { background: var(--red); border-color: var(--red); color: white; }
+@media(max-width:900px) {
+  .mission-stops { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tree-gift { grid-template-columns: 1fr; }
+}
+@media(max-width:640px) {
+  .mission-map { padding: 18px 16px; }
+  .mission-stops { grid-template-columns: 1fr; }
+  .ornament-panel { padding: 18px 16px; }
+  .ornament { width: 44px; height: 44px; min-height: 44px; }
+}
+@media print {
+  .mission-map, #restartGame, .save-status, .continue-mission, .report-submit { display: none; }
+}
 </style>
 </head>
 <body>
@@ -191,7 +254,7 @@ html[data-snow="off"] #snowflakes { display: none; }
 <main>
 
 <nav class="site-nav" aria-label="Navigácia aktivity"><a class="brand" href="/" aria-label="pvalo.site, úvodná stránka"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 13h22v13H4zM2 8h26v5H2zM15 8v18M15 8C7-1 3 6 9 8h6Zm0 0c8-9 12-2 6 0h-6Z"/></svg>Záchranné centrum / Windows</a><div class="nav-right"><div class="nav-links"><a href="#briefing">Pravidlá a príprava</a><a href="#game">Misie</a></div><div class="scene-controls" role="group" aria-label="Vzhľad a sneh"><button type="button" id="themeToggle">Svetlý režim</button><button type="button" id="snowToggle" aria-pressed="true">Sneh: zapnutý</button></div></div></nav>
-<header class="hero"><div class="hero-copy"><div class="hero-mark"><div class="hero-icon" aria-hidden="true">🎅🏻</div><div class="subtitle">SEVERNÝ PÓL • IT ODDELENIE</div></div><h1>Operácia:<br>Zachráň Vianoce</h1><p>🎄 Vianočná IT Escape Room 🎄</p><p>6 misií • 45 minút • 1 tajný kód</p><div class="hero-actions"><button onclick="startGame(this)">🎄 Začať misiu</button><a href="#briefing">Ako sa pripraviť</a></div></div><aside class="gift-vault" aria-label="Uzamknutý zoznam darčekov"><span class="gift-bow" aria-hidden="true"></span><span class="vault-seal" id="vaultStatus">Uzamknuté</span><h2>Santov zoznam darčekov</h2><div class="safe-digits" aria-hidden="true"><span class="safe-digit">?</span><span class="safe-digit">?</span><span class="safe-digit">?</span><span class="safe-digit">?</span><span class="safe-digit">?</span><span class="safe-digit">?</span></div><p class="vault-note">Za každú misiu jedna číslica.</p></aside></header>
+<header class="hero"><div class="hero-copy"><div class="hero-mark"><div class="hero-icon" aria-hidden="true">🎅🏻</div><div class="subtitle">SEVERNÝ PÓL • IT ODDELENIE</div></div><h1>Operácia: <br>Zachráň Vianoce</h1><p>🎄 Vianočná IT Escape Room 🎄</p><p>6 misií • 45 minút • 1 tajný kód</p><div class="hero-actions"><button onclick="startGame(this)">🎄 Začať misiu</button><button type="button" id="restartGame" hidden>Začať odznova</button><a href="#briefing">Ako sa pripraviť</a></div><p class="save-status" id="saveStatus" aria-live="polite">Postup sa ukladá v tomto prehliadači.</p></div><aside class="gift-vault" aria-label="Uzamknutý zoznam darčekov"><span class="gift-bow" aria-hidden="true"></span><span class="vault-seal" id="vaultStatus">Uzamknuté</span><h2>Santov zoznam darčekov</h2><div class="safe-digits" aria-hidden="true"><span class="safe-digit">?</span><span class="safe-digit">?</span><span class="safe-digit">?</span><span class="safe-digit">?</span><span class="safe-digit">?</span><span class="safe-digit">?</span></div><p class="vault-note">Za každú misiu jedna číslica.</p></aside></header>
 
 <section class="panel briefing" id="briefing"><div><h2>🚨 Čo sa stalo?</h2>
     <p>
@@ -237,6 +300,45 @@ html[data-snow="off"] #snowflakes { display: none; }
 
     
 </details></div></section>
+
+<nav class="panel mission-map" id="missionMap" aria-label="Mapa šiestich misií">
+  <div class="mission-map-head">
+    <h2>Mapa šiestich misií</h2>
+    <p>Odomknuté a splnené stanovištia môžeš kedykoľvek znova otvoriť.</p>
+  </div>
+  <div class="mission-stops">
+    <button type="button" class="mission-stop" data-mission="1" data-state="available">
+      <span class="stop-head"><span class="stop-num">MISIA 01</span><span class="stop-status">Pripravená</span></span>
+      <span class="stop-title">Tajná identita škriatka</span>
+      <span class="stop-topic">Používatelia</span>
+    </button>
+    <button type="button" class="mission-stop" data-mission="2" data-state="locked" disabled>
+      <span class="stop-head"><span class="stop-num">MISIA 02</span><span class="stop-status">Zamknutá</span></span>
+      <span class="stop-title">Falošný darček</span>
+      <span class="stop-topic">Súbory</span>
+    </button>
+    <button type="button" class="mission-stop" data-mission="3" data-state="locked" disabled>
+      <span class="stop-head"><span class="stop-num">MISIA 03</span><span class="stop-status">Zamknutá</span></span>
+      <span class="stop-title">Zmiznutý škriatok</span>
+      <span class="stop-topic">Procesy</span>
+    </button>
+    <button type="button" class="mission-stop" data-mission="4" data-state="locked" disabled>
+      <span class="stop-head"><span class="stop-num">MISIA 04</span><span class="stop-status">Zamknutá</span></span>
+      <span class="stop-title">Tajná komunikácia</span>
+      <span class="stop-topic">Sieť</span>
+    </button>
+    <button type="button" class="mission-stop" data-mission="5" data-state="locked" disabled>
+      <span class="stop-head"><span class="stop-num">MISIA 05</span><span class="stop-status">Zamknutá</span></span>
+      <span class="stop-title">Vianočná ochrana</span>
+      <span class="stop-topic">Bezpečnosť</span>
+    </button>
+    <button type="button" class="mission-stop" data-mission="6" data-state="locked" disabled>
+      <span class="stop-head"><span class="stop-num">MISIA 06</span><span class="stop-status">Zamknutá</span></span>
+      <span class="stop-title">Pozmenený zoznam</span>
+      <span class="stop-topic">Integrita dát</span>
+    </button>
+  </div>
+</nav>
 
 <div class="progress-panel" id="progressPanel" hidden><div class="progress-copy"><div class="progress-meta"><b>Postup záchrannej operácie</b><div id="progressText">0 zo 6 misií</div></div><div class="progress-track" id="progressTrack" role="progressbar" aria-label="Postup záchrannej operácie" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><div id="progress"></div></div></div><div class="digits" aria-label="Získané číslice tajného kódu"><div class="digit">?</div><div class="digit">?</div><div class="digit">?</div><div class="digit">?</div><div class="digit">?</div><div class="digit">?</div></div></div>
 
@@ -418,6 +520,58 @@ html[data-snow="off"] #snowflakes { display: none; }
         <button class="copy" onclick="copyCommand(this)">Kopírovať</button>
     </div>
 
+    <h3>Ukonči vlastný proces podľa PID</h3>
+    <p>
+        Poznámkový blok sa dá ukončiť aj z príkazového riadka.
+        Najprv ulož všetky rozpracované dokumenty v Poznámkovom bloku
+        a otvor nový prázdny dokument na skúšku.
+    </p>
+
+    <p>1. V CMD zobraz procesy Poznámkového bloku:</p>
+    <div class="command">
+        <code>tasklist /FI "IMAGENAME eq Notepad.exe"</code>
+        <button class="copy" onclick="copyCommand(this)">Kopírovať</button>
+    </div>
+    <p>
+        2. V stĺpci <b>PID</b> nájdi číslo svojho skúšobného procesu.
+        Ak vidíš viac záznamov, over správny PID v Správcovi úloh
+        na karte Podrobnosti. Nevyberaj náhodné číslo.
+    </p>
+
+    <p>
+        3. V nasledujúcom príkaze nahraď <b>VLASTNE_PID</b> zisteným číslom
+        bez úvodzoviek a príkaz spusti:
+    </p>
+    <div class="command">
+        <code>taskkill /PID VLASTNE_PID</code>
+        <button class="copy" onclick="copyCommand(this)">Kopírovať</button>
+    </div>
+    <div class="notice">
+        <b>/PID</b> určuje konkrétny proces, ktorý sa má ukončiť.
+        Použi iba PID vlastného skúšobného Poznámkového bloku.
+        Ukončenie procesu môže zavrieť aj ďalšie jeho okná či karty,
+        preto musí byť rozpracovaný text vopred uložený.
+        Cudzie ani systémové procesy neukončuj.
+    </div>
+
+    <p>4. Rovnakým PID over, či proces ešte beží:</p>
+    <div class="command">
+        <code>tasklist /FI "PID eq VLASTNE_PID"</code>
+        <button class="copy" onclick="copyCommand(this)">Kopírovať</button>
+    </div>
+    <p>
+        Aj tu nahraď <b>VLASTNE_PID</b> zisteným číslom.
+        Ak výpis neobsahuje zodpovedajúci proces, už nebeží.
+        Ak sa zobrazí výzva na uloženie dokumentu, najprv ju vybav
+        a potom kontrolu zopakuj. Po opätovnom spustení aplikácie
+        zisti jej aktuálny PID znova.
+    </p>
+    <p>
+        Ak školská politika ukončenie zablokuje, pokračuj podľa vysvetlenia.
+        Administrátorské oprávnenia nepotrebuješ zvyšovať.
+        <a href="https://learn.microsoft.com/windows-server/administration/windows-commands/taskkill" target="_blank" rel="noopener">Dokumentácia príkazu taskkill</a>
+    </p>
+
     <details>
         <summary>💡 Nápoveda</summary>
         <p>
@@ -514,6 +668,41 @@ html[data-snow="off"] #snowflakes { display: none; }
                 <td>192.0.2.30:443</td>
                 <td>TIME_WAIT</td>
                 <td>0</td>
+            </tr>
+        </table>
+    </div>
+
+    <h3>Prepoj PID z netstat s príkazom tasklist</h3>
+    <p>
+        Stĺpec <b>PID</b> z príkazu <code>netstat -ano</code> ti povie, ktorému
+        spustenému procesu spojenie patrí. Názov programu zistíš príkazom
+        <code>tasklist</code>, kde <b>ZISTENE_PID</b> nahradíš číslom zo svojho výpisu:
+    </p>
+
+    <div class="command">
+        <code>tasklist /FI "PID eq ZISTENE_PID"</code>
+        <button class="copy" onclick="copyCommand(this)">Kopírovať</button>
+    </div>
+
+    <p>
+        V simulovanom výpise vyššie má spojenie v stave <b>ESTABLISHED</b>
+        priradené <b>PID 2516</b>. Ukážkový výsledok príkazu
+        <code>tasklist /FI "PID eq 2516"</code> (simulované údaje):
+    </p>
+
+    <div class="table-wrap">
+        <table>
+            <tr>
+                <th>Názov procesu</th>
+                <th>PID</th>
+                <th>Relácia</th>
+                <th>Pamäť</th>
+            </tr>
+            <tr>
+                <td><code>SantaMail.exe</code></td>
+                <td>2516</td>
+                <td>Console</td>
+                <td>42 180 K</td>
             </tr>
         </table>
     </div>
@@ -740,7 +929,6 @@ html[data-snow="off"] #snowflakes { display: none; }
 </section>
 
 <section class="panel" id="victory" hidden>
-    <div style="font-size:90px">🎄</div>
     <h1>Vianoce sú zachránené!</h1>
     <p>🏆 Úspešne si splnil všetkých šesť IT misií.</p>
     <h2>SANTA TI UDEĽUJE TITUL</h2>
@@ -752,8 +940,80 @@ html[data-snow="off"] #snowflakes { display: none; }
         odhalil phishing a skontroloval integritu dát.
     </p>
 
+    <div class="tree-gift" aria-label="Odomknutý darček: vianočný stromček s ozdobami">
+        <div class="tree-stage">
+            <svg class="tree-svg" viewBox="0 0 400 500" fill="none" aria-hidden="true">
+                <circle cx="62" cy="72" r="2" fill="#e0b779" opacity=".65"/>
+                <circle cx="334" cy="64" r="2.2" fill="#e0b779" opacity=".7"/>
+                <circle cx="96" cy="138" r="1.6" fill="#c8e4e9" opacity=".55"/>
+                <circle cx="310" cy="146" r="1.8" fill="#c8e4e9" opacity=".55"/>
+                <circle cx="52" cy="212" r="1.5" fill="#c8e4e9" opacity=".4"/>
+                <circle cx="352" cy="238" r="1.5" fill="#e0b779" opacity=".45"/>
+                <ellipse cx="200" cy="472" rx="190" ry="56" fill="#234a50"/>
+                <ellipse cx="200" cy="482" rx="180" ry="44" fill="#d8ebe8" opacity=".18"/>
+                <rect x="178" y="396" width="44" height="58" rx="4" fill="#6b442a" stroke="#472b19" stroke-width="2"/>
+                <rect x="92" y="418" width="52" height="36" rx="4" fill="#9c3448" stroke="#e0b779" stroke-width="2"/>
+                <path d="M118 418v36M92 436h52" stroke="#e0b779" stroke-width="4"/>
+                <rect x="256" y="422" width="46" height="32" rx="4" fill="#2e6b62" stroke="#e0b779" stroke-width="2"/>
+                <path d="M279 422v32M256 438h46" stroke="#e0b779" stroke-width="4"/>
+                <path d="M200 225 L62 406 Q200 426 338 406 Z" fill="#1b4d45" stroke="#2d6d63" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M200 142 L92 310 Q200 328 308 310 Z" fill="#235c53" stroke="#367a6f" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M200 66 L124 214 Q200 230 276 214 Z" fill="#2c6f64" stroke="#448e82" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M142 178 Q200 202 258 176" stroke="#e0b779" stroke-width="3.2" stroke-linecap="round" opacity=".9"/>
+                <path d="M112 272 Q200 302 288 268" stroke="#e0b779" stroke-width="3.4" stroke-linecap="round" opacity=".9"/>
+                <path d="M84 366 Q200 400 316 364" stroke="#e0b779" stroke-width="3.6" stroke-linecap="round" opacity=".9"/>
+                <circle cx="200" cy="54" r="24" fill="#e0b779" opacity=".2"/>
+                <path d="M200 26 L207 44 L226 45 L211 56 L216 74 L200 63 L184 74 L189 56 L174 45 L193 44 Z" fill="#f0cb86" stroke="#b98a42" stroke-width="1.8" stroke-linejoin="round"/>
+            </svg>
+            <button type="button" class="ornament" style="--x:50%;--y:31%;--bauble:#b93f54" aria-pressed="false" data-opened="false" aria-label="Ozdoba 1, otvoriť odkaz">1</button>
+            <button type="button" class="ornament" style="--x:38%;--y:48%;--bauble:#c99642" aria-pressed="false" data-opened="false" aria-label="Ozdoba 2, otvoriť odkaz">2</button>
+            <button type="button" class="ornament" style="--x:63%;--y:50%;--bauble:#3c7f99" aria-pressed="false" data-opened="false" aria-label="Ozdoba 3, otvoriť odkaz">3</button>
+            <button type="button" class="ornament" style="--x:29%;--y:68%;--bauble:#8b476b" aria-pressed="false" data-opened="false" aria-label="Ozdoba 4, otvoriť odkaz">4</button>
+            <button type="button" class="ornament" style="--x:51%;--y:70%;--bauble:#c46c3e" aria-pressed="false" data-opened="false" aria-label="Ozdoba 5, otvoriť odkaz">5</button>
+            <button type="button" class="ornament" style="--x:72%;--y:67%;--bauble:#2d806e" aria-pressed="false" data-opened="false" aria-label="Ozdoba 6, otvoriť odkaz">6</button>
+        </div>
+        <div class="ornament-panel" aria-live="polite">
+            <div class="ornament-counter" id="ornamentCount">Otvorené ozdoby: 0 zo 6</div>
+            <h3 id="ornamentTitle">Vyber si ozdobu</h3>
+            <p id="ornamentMessage">V každej ozdobe čaká iný odkaz. Odkry všetkých šesť vianočných prekvapení.</p>
+            <div id="allOrnaments" class="ornament-complete" hidden>✨ Odkryl si všetkých šesť ozdôb na Santovom stromčeku! Všetky vianočné prekvapenia sú otvorené.</div>
+            <p class="ornament-hint">Tip: na ozdoby môžeš klikať myšou alebo sa medzi nimi presúvať klávesom Tab a otvárať ich Enterom.</p>
+        </div>
+    </div>
+
     <h2>Veselé Vianoce a šťastný nový rok! 🎅🏻</h2>
     <p>Teraz si môžeš zaslúžene oddýchnuť.</p>
+</section>
+
+<section class="panel report-panel" id="learningReport" hidden>
+    <h2>📝 Záverečný protokol IT tímu</h2>
+    <p>
+        Zhrň vlastnými slovami tri kľúčové zistenia z operácie.
+        Rozpracovaný protokol sa ukladá v tomto prehliadači a po vyplnení
+        si ho stiahneš ako textový súbor <code>.txt</code>.
+    </p>
+    <form id="learningReportForm" class="report-form" novalidate>
+        <div class="report-field">
+            <label for="reportName">Prezývka alebo tím</label>
+            <input type="text" id="reportName" maxlength="80" autocomplete="off" placeholder="Napr. Tím Sobíci alebo tvoja prezývka">
+        </div>
+        <div class="report-field">
+            <label for="reportPid">1. Čo zisťuje PID?</label>
+            <textarea id="reportPid" rows="3" maxlength="4000" placeholder="Vysvetli vlastnými slovami, načo slúži PID v operačnom systéme..."></textarea>
+        </div>
+        <div class="report-field">
+            <label for="reportPhishing">2. Ako rozpoznáš phishing?</label>
+            <textarea id="reportPhishing" rows="3" maxlength="4000" placeholder="Uveď znaky, podľa ktorých spoznáš podozrivú správu..."></textarea>
+        </div>
+        <div class="report-field">
+            <label for="reportHash">3. Čo dokazuje rovnaký hash?</label>
+            <textarea id="reportHash" rows="3" maxlength="4000" placeholder="Vysvetli, čo znamená, keď majú dva súbory rovnaký hash..."></textarea>
+        </div>
+        <div class="report-actions">
+            <button type="submit" class="report-submit">⬇ Stiahnuť záverečný protokol (.txt)</button>
+        </div>
+        <div id="reportStatus" class="feedback success" aria-live="polite"></div>
+    </form>
 </section>
 
 </div>
@@ -762,14 +1022,72 @@ html[data-snow="off"] #snowflakes { display: none; }
 
 <script>
 const completed = new Set();
+const CZOS_KEY = 'czos-progress-v1';
+const missionConfig = Array.from({length:6},(_,index) => {
+  const number=index+1;
+  const button=document.querySelector('#mission'+number+' button[onclick^="check"]');
+  const match=button.getAttribute('onclick').match(/check\((\d+),'([^']+)','([^']+)'/);
+  return {number,answer:match[2],digit:match[3],button};
+});
+const defaultProgress=()=>({version:1,started:false,done:[],selections:{},checked:{},current:1,unlocked:false,report:{},ornaments:[],selectedOrnament:null});
+let storageAvailable=true;
+let progressState=defaultProgress();
+try {
+  const saved=JSON.parse(localStorage.getItem(CZOS_KEY)||'null');
+  if(saved&&saved.version===1) {
+    let prefix=0;
+    if(Array.isArray(saved.done))while(prefix<6&&saved.done.includes(prefix+1))prefix++;
+    progressState.started=saved.started===true||prefix>0;
+    progressState.done=Array.from({length:prefix},(_,index)=>index+1);
+    progressState.unlocked=prefix===6&&saved.unlocked===true;
+    progressState.current=Number.isInteger(saved.current)?Math.min(Math.max(1,saved.current),Math.min(6,prefix+1)):Math.min(6,prefix+1);
+    for(let number=1;number<=6;number++) {
+      const value=saved.selections?.[number];
+      if(typeof value==='string'&&/^[a-d]$/.test(value)&&document.querySelector('#mission'+number+' input[value="'+value+'"]'))progressState.selections[number]=value;
+      if(saved.checked?.[number]===true)progressState.checked[number]=true;
+    }
+    for(const id of ['reportName','reportPid','reportPhishing','reportHash']) {
+      if(typeof saved.report?.[id]==='string')progressState.report[id]=saved.report[id].slice(0,id==='reportName'?80:4000);
+    }
+    if(progressState.unlocked&&Array.isArray(saved.ornaments))progressState.ornaments=[...new Set(saved.ornaments.filter(value=>Number.isInteger(value)&&value>=0&&value<6))];
+    if(progressState.unlocked&&Number.isInteger(saved.selectedOrnament)&&saved.selectedOrnament>=0&&saved.selectedOrnament<6)progressState.selectedOrnament=saved.selectedOrnament;
+  }
+} catch(error) {
+  if(error?.name!=='SyntaxError')storageAvailable=false;
+}
+progressState.done.forEach(number=>completed.add(number));
+
+const explanations={
+  1:{a:'hostname zisťuje názov počítača. Otázka sa pýta na aktuálny používateľský účet.',c:'ping overuje dostupnosť iného zariadenia v sieti. Aktuálny používateľský účet nezisťuje.'},
+  2:{a:'Posledná prípona .pdf označuje dokument. Pri hodnotení názvov sa pozri na príponu za poslednou bodkou.',b:'Prípona .jpg označuje obrázok. Hľadaj názov, ktorý sa tvári ako dokument, ale končí príponou spustiteľného programu.',d:'Prípona .txt označuje textový súbor. Rozhodujúca je posledná prípona, nie prvá časť názvu.'},
+  3:{b:'IP adresa označuje zariadenie v sieti. PID identifikuje konkrétny spustený proces.',c:'Heslo overuje prístup používateľa. PID je číselný identifikátor procesu, ktorý nájdeš napríklad vo výpise tasklist.'},
+  4:{a:'LISTENING znamená, že služba čaká na spojenie. Nadviazané spojenie už komunikuje s druhou stranou.',c:'TIME_WAIT je stav po ukončení TCP spojenia, keď sa ešte určitý čas uchováva jeho záznam. Nejde o aktuálne nadviazané spojenie.'},
+  5:{a:'Správa neponúka bežnú aktualizáciu: žiada poslať školské heslo neznámemu odosielateľovi a vytvára časový nátlak.',b:'Kompresia zmenšuje veľkosť súborov. Táto správa sa snaží vylákať prihlasovacie údaje.'},
+  6:{b:'Súbor C má rovnaký obsah ako originál A. Porovnaj všetky tri súbory a nájdi odlišný hash.',c:'Oba súbory neboli pozmenené. Jeden má rovnaký obsah aj hash ako originál A.'}
+};
+const successNotes={1:'whoami zobrazuje identitu aktuálneho používateľa.',2:'Rozhoduje posledná prípona .exe. Súbor sa môže tváriť ako PDF, ale je označený ako spustiteľný program.',3:'PID je identifikátor konkrétneho spusteného procesu.',4:'ESTABLISHED označuje nadviazané TCP spojenie. Jeho PID vieš spojiť s aplikáciou cez tasklist.',5:'Žiadosť o heslo, sľub výhry a časový nátlak sú typické znaky phishingu.',6:'Súbor B obsahuje zmenu. A a C majú rovnaký obsah aj rovnaký hash.'};
+
+function saveProgress() {
+  progressState.done=[...completed].sort((a,b)=>a-b);
+  try {localStorage.setItem(CZOS_KEY,JSON.stringify(progressState));storageAvailable=true;}
+  catch {storageAvailable=false;}
+  const status=document.getElementById('saveStatus');
+  status.textContent=storageAvailable?'Postup sa ukladá v tomto prehliadači.':'Prehliadač nepovolil uloženie. Postup zostane dostupný počas otvorenia tejto stránky.';
+}
+
+function jumpToMission(number) {
+  if(!Number.isInteger(number)||number<1||number>Math.min(6,completed.size+1))return;
+  progressState.started=true;
+  progressState.current=number;
+  saveProgress();renderProgress();
+  document.getElementById('mission'+number).scrollIntoView({behavior:'smooth'});
+}
 
 function startGame(button) {
-    document.getElementById('game').hidden = false;
-    document.getElementById('progressPanel').hidden = false;
-    button.disabled = true;
-    button.textContent = '✓ Misia začatá';
-    document.getElementById('mission1')
-        .scrollIntoView({ behavior: 'smooth' });
+  progressState.started=true;
+  saveProgress();renderProgress();
+  const target=progressState.unlocked?'victory':completed.size===6?'final':'mission'+progressState.current;
+  document.getElementById(target).scrollIntoView({behavior:'smooth'});
 }
 
 async function copyCommand(button) {
@@ -801,72 +1119,23 @@ async function copyCommand(button) {
 }
 
 function check(number, correct, digit, button) {
-    if (completed.has(number)) return;
-
-    const mission = document.getElementById('mission' + number);
-    const selected = mission.querySelector(
-        'input[name="q' + number + '"]:checked'
-    );
-    const feedback = mission.querySelector('.feedback');
-    const reward = mission.querySelector('.reward');
-
-    if (!selected) {
-        feedback.className = 'feedback error';
-        feedback.textContent = 'Najskôr vyber odpoveď.';
-        return;
-    }
-
-    if (selected.value !== correct) {
-        feedback.className = 'feedback error';
-        feedback.textContent =
-            '❌ Zatiaľ nesprávne. Pozri si vysvetlenie alebo nápovedu.';
-        return;
-    }
-
-    completed.add(number);
-
-    feedback.className = 'feedback success';
-    feedback.textContent = '✅ Správne! Misia splnená.';
-
-    reward.hidden = false;
-    reward.innerHTML =
-        'Získaná číslica tajného kódu: <strong>' +
-        digit + '</strong>';
-
-    mission.querySelectorAll('input').forEach(input => {
-        input.disabled = true;
-    });
-
-    button.disabled = true;
-
-    document.querySelectorAll('.digit')[number - 1]
-        .textContent = digit;
-
-    document.getElementById('progress').style.width =
-        (completed.size / 6 * 100) + '%';
-
-    document.getElementById('progressText').textContent =
-        completed.size + ' zo 6 misií';
-
-    const next = number < 6
-        ? document.getElementById('mission' + (number + 1))
-        : document.getElementById('final');
-
-    if (number < 6) {
-        document.getElementById('lock' + (number + 1))
-            .hidden = true;
-    }
-
-    next.hidden = false;
-
-    const continueButton = document.createElement('button');
-    continueButton.textContent = 'Pokračovať →';
-    continueButton.style.marginTop = '16px';
-    continueButton.onclick = () => {
-        next.scrollIntoView({ behavior: 'smooth' });
-    };
-
-    mission.appendChild(continueButton);
+  if(!progressState.started||completed.has(number)||number!==completed.size+1)return;
+  const config=missionConfig[number-1];
+  if(!config)return;
+  const mission=document.getElementById('mission'+number);
+  const selected=mission.querySelector('input:checked');
+  const feedback=mission.querySelector('.feedback');
+  if(!selected) {
+    feedback.className='feedback error';feedback.textContent='Najskôr vyber odpoveď.';return;
+  }
+  progressState.selections[number]=selected.value;
+  progressState.checked[number]=true;
+  if(selected.value!==config.answer) {
+    saveProgress();renderProgress();return;
+  }
+  completed.add(number);
+  progressState.current=Math.min(6,number+1);
+  saveProgress();renderProgress();
 }
 
 function downloadFile(letter) {
@@ -902,32 +1171,138 @@ function downloadFile(letter) {
 }
 
 function unlockGift() {
-    const code = document.getElementById('finalCode')
-        .value.trim();
-    const feedback = document.getElementById('finalFeedback');
-
-    if (completed.size !== 6) {
-        feedback.textContent = 'Najskôr splň všetky misie.';
-        return;
-    }
-
-    if (code === '241226') {
-        document.getElementById('final').hidden = true;
-        document.getElementById('victory').hidden = false;
-
-        document.getElementById('victory')
-            .scrollIntoView({ behavior: 'smooth' });
-    } else {
-        feedback.className = 'feedback error';
-        feedback.textContent =
-            '❌ Nesprávny kód. Skontroluj poradie číslic.';
-    }
+  const feedback=document.getElementById('finalFeedback');
+  if(completed.size!==6) {feedback.className='feedback error';feedback.textContent='Najskôr splň všetky misie.';return;}
+  const code=document.getElementById('finalCode').value.trim();
+  if(code!==missionConfig.map(config=>config.digit).join('')) {
+    feedback.className='feedback error';feedback.textContent='❌ Nesprávny kód. Skontroluj poradie číslic.';return;
+  }
+  progressState.unlocked=true;
+  feedback.className='feedback';
+  feedback.textContent='';
+  saveProgress();renderProgress();
+  document.getElementById('victory').scrollIntoView({behavior:'smooth'});
 }
 
-document.getElementById('finalCode')
-    .addEventListener('keydown', event => {
-        if (event.key === 'Enter') unlockGift();
+const ornamentMessages=[
+  {title:'Santova správa',text:'Milý IT tím, zoznam darčekov je opäť v bezpečí. Škriatkovia môžu baliť a soby už čakajú pri saniach. Ďakujem, že ste zachránili Vianoce. Santa 🎅'},
+  {title:'Tajomstvo zabaleného darčeka',text:'Najlepší darček pre blízkeho človeka sa nedá stiahnuť: trochu času, úsmev a pomoc, keď ju potrebuje. Jeden taký darček môžeš darovať aj dnes. 🎁'},
+  {title:'Škriatkovský vtip',text:'Prečo si škriatok pred sviatkami uložil prácu? Aby jeho vianočné želania nezostali iba v pamäti RAM. 🎄'},
+  {title:'Virtuálna horúca čokoláda',text:'Škriatkovia ti posielajú digitálny hrnček horúcej čokolády s dvojitou porciou marshmallow. Tento sa, našťastie, na klávesnicu nevyleje. ☕'},
+  {title:'Odkaz od sobov',text:'Rudolf hlási pripravenosť na odlet. GPS funguje, nos svieti a zoznam je kompletný. Vďaka tvojej práci nemusíme darčeky doručovať naslepo. 🦌'},
+  {title:'Posledná ozdoba',text:'Vianoce si zachránil vedomosťami, trpezlivosťou a overovaním dôkazov. Nech ti tieto tri veci pomáhajú aj pri ďalších výzvach. Veselé Vianoce! ✨'}
+];
+
+function selectOrnament(index) {
+  if(!progressState.unlocked||!Number.isInteger(index)||!ornamentMessages[index])return;
+  progressState.selectedOrnament=index;
+  if(!progressState.ornaments.includes(index))progressState.ornaments.push(index);
+  saveProgress();renderTree();
+}
+
+function renderTree() {
+  const index=progressState.selectedOrnament;
+  document.querySelectorAll('.ornament').forEach((button,number)=>{
+    button.setAttribute('aria-pressed',String(number===index));
+    button.dataset.opened=String(progressState.ornaments.includes(number));
+    button.setAttribute('aria-label','Ozdoba '+(number+1)+(progressState.ornaments.includes(number)?', už otvorená':', otvoriť odkaz'));
+  });
+  document.getElementById('ornamentCount').textContent='Otvorené ozdoby: '+progressState.ornaments.length+' zo 6';
+  document.getElementById('ornamentTitle').textContent=ornamentMessages[index]?.title||'Vyber si ozdobu';
+  document.getElementById('ornamentMessage').textContent=ornamentMessages[index]?.text||'V každej ozdobe čaká iný odkaz. Odkry všetkých šesť vianočných prekvapení.';
+  document.getElementById('allOrnaments').hidden=progressState.ornaments.length!==6;
+}
+
+function renderProgress() {
+  document.getElementById('game').hidden=!progressState.started;
+  document.getElementById('progressPanel').hidden=!progressState.started;
+  document.querySelector('button[onclick="startGame(this)"]').textContent=progressState.started?'Pokračovať v operácii':'🎄 Začať misiu';
+  document.getElementById('restartGame').hidden=!progressState.started;
+  document.getElementById('progressText').textContent=completed.size+' zo 6 misií';
+  document.getElementById('progress').style.width=(completed.size/6*100)+'%';
+  document.getElementById('progressTrack').setAttribute('aria-valuenow',String(completed.size));
+  document.getElementById('progressTrack').setAttribute('aria-valuetext',completed.size+' zo 6 misií');
+  missionConfig.forEach(config=>{
+    const number=config.number,done=completed.has(number),available=progressState.started&&number<=completed.size+1;
+    const mission=document.getElementById('mission'+number);
+    mission.hidden=!available;mission.classList.toggle('is-complete',done);
+    const lock=document.getElementById('lock'+number);if(lock)lock.hidden=available;
+    mission.querySelectorAll('input[type="radio"]').forEach(input=>{
+      input.checked=input.value===(done?config.answer:progressState.selections[number]);input.disabled=done;
     });
+    config.button.disabled=done;
+    const feedback=mission.querySelector('.feedback'),reward=mission.querySelector('.reward');
+    reward.hidden=!done;reward.replaceChildren();
+    if(done) {
+      feedback.className='feedback success';feedback.textContent='✅ Správne! Misia splnená. '+successNotes[number];
+      reward.append('Získaná číslica tajného kódu: ');
+      const strong=document.createElement('strong');strong.textContent=config.digit;reward.append(strong);
+    } else if(progressState.checked[number]&&progressState.selections[number]) {
+      feedback.className='feedback error';feedback.textContent='❌ Zatiaľ nesprávne. '+(explanations[number][progressState.selections[number]]||'Porovnaj odpoveď s vysvetlením v misii.');
+    } else {feedback.className='feedback';feedback.textContent='';}
+    let next=mission.querySelector('.continue-mission');
+    if(done&&!next) {
+      next=document.createElement('button');next.type='button';next.className='continue-mission';next.textContent='Pokračovať →';
+      next.onclick=()=>number<6?jumpToMission(number+1):document.getElementById(progressState.unlocked?'victory':'final').scrollIntoView({behavior:'smooth'});
+      mission.append(next);
+    }
+    if(next)next.hidden=!done;
+    document.querySelectorAll('.digit')[number-1].textContent=done?config.digit:'?';
+    document.querySelectorAll('.safe-digit')[number-1].textContent=done?config.digit:'?';
+    const stop=document.querySelector('.mission-stop[data-mission="'+number+'"]');
+    const accessible=number<=completed.size+1;
+    stop.disabled=!accessible;
+    stop.dataset.state=done?'complete':accessible?'available':'locked';
+    stop.querySelector('.stop-status').textContent=done?'Splnená':accessible?(progressState.started?'Odomknutá':'Pripravená'):'Zamknutá';
+    if(progressState.started&&progressState.current===number)stop.setAttribute('aria-current','step');else stop.removeAttribute('aria-current');
+  });
+  document.getElementById('final').hidden=completed.size!==6||progressState.unlocked;
+  document.getElementById('victory').hidden=!progressState.unlocked;
+  document.getElementById('learningReport').hidden=completed.size!==6;
+  document.getElementById('vaultStatus').textContent=progressState.unlocked?'Odomknuté':'Uzamknuté';
+  document.querySelector('.gift-vault').classList.toggle('is-open',progressState.unlocked);
+  renderTree();
+}
+
+function restartGame() {
+  if(!confirm('Začať odznova? Vymaže sa iba postup, odkryté ozdoby a rozpracovaný protokol tejto aktivity.'))return;
+  completed.clear();progressState=defaultProgress();
+  for(const id of ['reportName','reportPid','reportPhishing','reportHash'])document.getElementById(id).value='';
+  document.getElementById('reportStatus').textContent='';
+  document.getElementById('finalCode').value='';document.getElementById('finalFeedback').textContent='';
+  saveProgress();renderProgress();window.scrollTo({top:0,behavior:'smooth'});
+}
+
+document.getElementById('finalCode').addEventListener('keydown',event=>{if(event.key==='Enter')unlockGift();});
+document.querySelectorAll('.mission-stop').forEach(button=>button.onclick=()=>jumpToMission(Number(button.dataset.mission)));
+document.getElementById('restartGame').onclick=restartGame;
+document.querySelectorAll('.ornament').forEach((button,index)=>button.onclick=()=>selectOrnament(index));
+document.querySelectorAll('.mission input[type="radio"]').forEach(input=>input.onchange=()=>{
+  const number=Number(input.name.slice(1));progressState.selections[number]=input.value;progressState.checked[number]=false;
+  progressState.current=number;saveProgress();
+  if(!completed.has(number)){const fb=document.querySelector('#mission'+number+' .feedback');fb.className='feedback';fb.textContent='';}
+});
+const reportFields=['reportName','reportPid','reportPhishing','reportHash'];
+for(const id of reportFields) {
+  const input=document.getElementById(id);input.value=progressState.report[id]||'';
+  input.oninput=()=>{input.setCustomValidity('');progressState.report[id]=input.value;saveProgress();document.getElementById('reportStatus').textContent='';};
+}
+document.getElementById('learningReportForm').onsubmit=event=>{
+  event.preventDefault();if(completed.size!==6)return;
+  for(const id of reportFields) {
+    const input=document.getElementById(id);
+    if(!input.value.trim()){input.setCustomValidity('Doplň odpoveď vlastnými slovami.');input.reportValidity();return;}
+    progressState.report[id]=input.value;
+  }
+  saveProgress();
+  const labels=['Prezývka alebo tím','Čo zisťuje PID?','Ako rozpoznáš phishing?','Čo dokazuje rovnaký hash?'];
+  const text='OPERÁCIA: ZACHRÁŇ VIANOCE\nZÁVEREČNÝ PROTOKOL\n\n'+reportFields.map((id,index)=>labels[index]+'\n'+progressState.report[id].trim()).join('\n\n')+'\n\nSplnené misie: '+completed.size+'/6\nDarček odomknutý: '+(progressState.unlocked?'áno':'zatiaľ nie')+'\n';
+  const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
+  const link=document.createElement('a');link.href=url;link.download='zachran_vianoce_protokol.txt';
+  document.body.appendChild(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  document.getElementById('reportStatus').textContent='Protokol bol pripravený na stiahnutie. Odovzdaj ho podľa pokynov učiteľa.';
+};
 
 for (let i = 0; i < 35; i++) {
     const snow = document.createElement('span');
@@ -942,6 +1317,7 @@ for (let i = 0; i < 35; i++) {
 
     document.querySelectorAll('.snow-lane')[i % 2].appendChild(snow);
 }
+saveProgress();renderProgress();
 </script>
 
 <script>
@@ -973,21 +1349,14 @@ for (let i = 0; i < 35; i++) {
     showSnow();
   };
   reduced.addEventListener('change',showSnow);
-  const updateView = () => {
-    const digits = [...document.querySelectorAll('.digit')];
-    document.querySelectorAll('.safe-digit').forEach((slot,index) => { slot.textContent = digits[index].textContent; });
-    document.querySelectorAll('.mission').forEach((mission,index) => { mission.classList.toggle('is-complete',completed.has(index+1)); });
-    document.getElementById('progressTrack').setAttribute('aria-valuenow',String(completed.size));
-    document.getElementById('progressTrack').setAttribute('aria-valuetext',completed.size+' zo 6 misií');
-    document.getElementById('vaultStatus').textContent = document.getElementById('victory').hidden ? 'Uzamknuté' : 'Odomknuté';
-  };
-  const originalCheck = check;
-  check = function (...args) { originalCheck(...args); updateView(); };
-  const originalUnlock = unlockGift;
-  unlockGift = function (...args) { originalUnlock(...args); updateView(); };
+  document.querySelector('a[href="#game"]').addEventListener('click', event => {
+    if (document.getElementById('game').hidden) {
+      event.preventDefault();
+      document.querySelector('button[onclick="startGame(this)"]').click();
+    }
+  });
   showTheme();
   showSnow();
-  updateView();
 })();
 
 </script>

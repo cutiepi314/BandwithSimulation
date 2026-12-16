@@ -1,0 +1,25 @@
+// Add this match block INSIDE your existing:
+// service cloud.firestore { match /databases/{database}/documents { ... } }
+// Keep the Christmas game's existing match block unchanged.
+// V2 has ten missions; keep previous CASE 002 / Christmas collections separate.
+match /aiGoneRogueCase002ScoresV2/{userId} {
+  function validCase002Result() {
+    let d = request.resource.data;
+    return request.auth != null && request.auth.uid == userId
+      && d.keys().hasOnly(['nick', 'seconds', 'hints', 'score', 'rank'])
+      && d.nick is string && d.nick.size() >= 2 && d.nick.size() <= 24
+      && d.seconds is int && d.seconds >= 0 && d.seconds <= 86400
+      && d.hints is int && d.hints >= 0 && d.hints <= 30
+      && d.score is int && d.score == (10000 - 2 * d.seconds - 100 * d.hints > 0
+        ? 10000 - 2 * d.seconds - 100 * d.hints : 0)
+      && d.rank is int && d.rank == d.score * 86401 * 31
+        + (86400 - d.seconds) * 31 + 30 - d.hints;
+  }
+  allow get: if request.auth != null;
+  allow list: if request.auth != null && request.query.limit <= 50;
+  allow create: if validCase002Result();
+  allow update: if validCase002Result()
+    && (request.resource.data.rank > resource.data.rank
+      || (request.resource.data.rank == resource.data.rank
+        && request.resource.data.hints < resource.data.hints));
+}

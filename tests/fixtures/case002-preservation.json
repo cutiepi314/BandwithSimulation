@@ -1,0 +1,146 @@
+{
+  "missions": [
+    {
+      "title": "Otvorenie vyšetrovacieho spisu",
+      "task": "V koreňovom priečinku prípadu otvor úvodný spis. Zaznamenaj jeho identifikátor a prečítaj si všetky tri pracovné hypotézy.",
+      "question": "Identifikátor incidentu:",
+      "answers": [
+        "NT-6048"
+      ],
+      "hints": [
+        "Vyšetrovací spis je úvodný textový súbor v priečinku prípadu.",
+        "Pomocou ls si pozri súbory. Obsah vybraného súboru zobrazíš príkazom cat.",
+        "cat START.txt"
+      ]
+    },
+    {
+      "title": "Prvé neobvyklé správanie NOVA",
+      "task": "Nájdi prvé odmietnutie bežného pokynu v logu odpovedí. Rozlišuj pôvodné bezchybné odpovede od prvého riadka označeného ERROR. Samotný výrok ešte neurčuje príčinu incidentu.",
+      "question": "Čas prvej chybnej odpovede (HH:MM):",
+      "answers": [
+        "20:46"
+      ],
+      "hints": [
+        "Hľadaj log odpovedí v priečinku system. Zaujíma ťa prvý chybový riadok, nie posledný.",
+        "Príkaz grep vyberie riadky s textom ERROR.",
+        "grep \"ERROR\" system/odpovede.log"
+      ]
+    },
+    {
+      "title": "Skrytý diagnostický súbor",
+      "task": "Preskúmaj aj položky, ktoré bežný výpis priečinka nezobrazuje. Nájdi diagnostickú poznámku a získaj jej kód. Jej odporúčania si odlož na ďalšie misie.",
+      "question": "Kód diagnostiky:",
+      "answers": [
+        "NEXUS7"
+      ],
+      "hints": [
+        "Skryté názvy sa v Linuxe začínajú bodkou.",
+        "Použi ls -la a potom cat na prečítanie súboru v skrytom priečinku.",
+        "ls -la\ncat .diagnostika/poznamka.txt"
+      ]
+    },
+    {
+      "title": "Podozrivé prihlásenia",
+      "task": "Porovnaj úspešné a neúspešné prihlásenia. Zisti označenie produkčného terminálu pri úspešnom prístupe o 20:42. Meno prihláseného účtu si poznač; samo osebe ešte nepotvrdzuje totožnosť človeka.",
+      "question": "Označenie terminálu pri úspešnom prihlásení o 20:42:",
+      "answers": [
+        "P1"
+      ],
+      "hints": [
+        "Neúspešné prihlásenie neznamená úspešný prístup. Hľadaj čas 20:42 a úspešný záznam.",
+        "Použi grep na vyhľadanie riadka v logu prihlásení.",
+        "grep \"20:42.*SUCCESS\" system/prihlasenia.log"
+      ]
+    },
+    {
+      "title": "Čas zmeny konfigurácie",
+      "task": "Vyhľadaj úspešný zápis do produkčnej konfigurácie. Nezamieňaj ho s testovacou konfiguráciou, vytvorením kópie ani opätovným načítaním služby. Zatiaľ zhromažďuj udalosti, nie konečný verdikt.",
+      "question": "Čas úspešného zápisu produkčnej konfigurácie (HH:MM):",
+      "answers": [
+        "20:44"
+      ],
+      "hints": [
+        "Rozhoduje operácia WRITE nad cestou model/produkcia/nova.conf s výsledkom SUCCESS.",
+        "Príkazom grep vyhľadaj WRITE a produkčnú cestu v logu aktivít.",
+        "grep \"WRITE.*model/produkcia/nova.conf\" system/aktivity.log"
+      ]
+    },
+    {
+      "title": "Oprávnenia NOVA",
+      "task": "Prečítaj si práva účtu nova a porovnaj ich s jej vlastným logom. Oddeľ znepokojivé výroky od výsledku skutočnej systémovej operácie. Over, či sa pokus o zápis naozaj vykonal.",
+      "question": "Výsledok pokusu účtu nova o zápis produkčnej konfigurácie:",
+      "answers": [
+        "PERMISSION_DENIED"
+      ],
+      "hints": [
+        "Text o nezávislosti ani požiadavka na vyššie práva ešte neznamenajú, že boli práva pridelené. Porovnaj povolenia a výsledok operácie.",
+        "Pomocou cat prečítaj oprávnenia. Príkazom grep vyber zamietnutú operáciu z logu NOVA.",
+        "cat system/opravnenia.txt\ngrep \"PERMISSION_DENIED\" system/nova.log"
+      ]
+    },
+    {
+      "title": "História aktualizácií",
+      "task": "Over hypotézu technickej chyby. V histórii odlíš produkčné prostredie PROD od testovacieho TEST a aktualizáciu od načítania konfigurácie. Zisti výsledok poslednej produkčnej aktualizácie pred incidentom.",
+      "question": "Výsledok poslednej aktualizácie PROD pred incidentom:",
+      "answers": [
+        "SUCCESS"
+      ],
+      "hints": [
+        "Chyba v testovacom prostredí nemusí zasiahnuť produkciu. Hľadaj ukončenie aktualizácie označené PROD.",
+        "Príkaz grep dokáže vybrať riadok obsahujúci PROD a UPDATE_END v tomto poradí.",
+        "grep \"PROD.*UPDATE_END\" system/aktualizacie.log"
+      ]
+    },
+    {
+      "title": "Zachytená komunikácia",
+      "task": "Dekóduj internú správu o pripravovanej demonštrácii. Zisti, aké publikum malo vidieť samostatnejšiu NOVA. Správa naznačuje možný motív, ale sama neidentifikuje autora zmeny.",
+      "question": "Pred kým mala NOVA pôsobiť samostatnejšie?",
+      "answers": [
+        "investormi",
+        "investori",
+        "investorom"
+      ],
+      "hints": [
+        "Prípona .b64 označuje kódovanie Base64. Ide o kódovanie, nie šifrovanie.",
+        "Použi base64 s prepínačom -d na dekódovanie súboru.",
+        "base64 -d spravy/zachytena.b64\necho"
+      ]
+    },
+    {
+      "title": "Pôvodná konfigurácia",
+      "task": "Nájdi pôvodnú konfiguráciu a porovnaj jej obsah s produkčnou. Zaznamenaj, ktoré nastavenia sa líšia. Nezamieňaj pôvodnú verziu so starou ani s testovacou konfiguráciou a žiadny súbor zatiaľ neupravuj.",
+      "question": "Kód obnovy v pôvodnej konfigurácii (recovery_code):",
+      "answers": [
+        "ORION42"
+      ],
+      "hints": [
+        "Hľadaj súbor nova_original.conf a čítaj nastavenia mode a follow_user_requests v oboch verziách.",
+        "Použi find na vyhľadanie názvu a cat na prečítanie nájdeného súboru aj produkčnej konfigurácie.",
+        "find . -name \"nova_original.conf\"\ncat zalohy/2026-12-15/nova_original.conf\ncat model/produkcia/nova.conf"
+      ]
+    },
+    {
+      "title": "Nezávislý audit a identifikácia páchateľa",
+      "task": "Rozbaľ nezávislý audit do priečinka zalohy. Prepoj potvrdený zápis, totožnosť pri termináli, oprávnenia, históriu aktualizácií a možný motív. Až teraz pomenuj človeka, ktorého konanie potvrdzujú nezávislé zdroje.",
+      "question": "Kto je skutočným páchateľom?",
+      "answers": [
+        "Viktor"
+      ],
+      "hints": [
+        "Audit musí potvrdiť nielen účet a operáciu, ale aj totožnosť pri klávesnici. Porovnaj ho s kamerami a ostatnými dôkazmi.",
+        "Použi tar -xzf s prepínačom -C na rozbalenie do zalohy. Potom pomocou cat prečítaj audit a kamerový záznam.",
+        "tar -xzf zalohy/audit.tar.gz -C zalohy\ncat zalohy/audit.txt\ncat system/kamery.txt"
+      ]
+    }
+  ],
+  "portraits": [
+    "2d128f78fa2bd16c07fbd9243120f6f3fc38ee8a940f81ea9b31dbaf16fdb90b",
+    "855ac6505d7c8d438650d31401030023fee1d0c18e85484ab5931bc73acfccb0",
+    "ff20001ff061a400e0f58c9afca47e222d8d2db17142e867f22f824b0cb5f130",
+    "e62d73115fc4e126c73ede80998811f025b7a76a9c79058d752e9936aa0afbba",
+    "0115bdb9ce83b6214a8f50c89c8fac6fd66f3fb0d8dae278ec87c16a51b2b56f",
+    "ab2ab7e0c6ada360120d51d9cf94fa9805caf39354f996c6d303ca554349c2c6"
+  ],
+  "setupHash": "6604bd3d418eee42be498876b54ea55945078ceb7bf096dbc42d6eb18c98ba1e",
+  "version": 2
+}

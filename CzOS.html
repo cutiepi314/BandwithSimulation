@@ -1,0 +1,995 @@
+
+<!DOCTYPE html>
+<html lang="sk" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operácia: Zachráň Vianoce</title>
+<script>(()=>{try{const theme=localStorage.getItem('czos-theme');if(theme==='light'||theme==='dark')document.documentElement.dataset.theme=theme}catch{}})();</script><style>
+:root {
+  color-scheme: dark;
+  --bg: #102c35; --panel: #193b44; --surface: #234a50; --line: #47676a;
+  --text: #edf5f2; --muted: #b7cecc; --red: #ac3d51; --gold: #e0b779;
+  --green: #2f6d63; --success: #a4e0bb; --error: #ffb8bb; --focus: #94d8ed;
+  --story: #344c43; --story-ink: #f0dfb8; --terminal: #0c2028;
+  --snow-color: #c8e4e9; --shadow: #06182070;
+  --snow-gutter: clamp(12px,calc((100vw - 1200px) / 2),140px);
+  --display: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --body: "Trebuchet MS", "Segoe UI", sans-serif;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #edf3f2; --panel: #ffffff; --surface: #e0eae7; --line: #b8cbc8;
+  --text: #203d43; --muted: #4a696b; --gold: #805c25;
+  --success: #206146; --error: #aa263c; --focus: #24668d;
+  --story: #faf0d9; --story-ink: #685021; --snow-color: #5a7f88; --shadow: #173c4420;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 170px; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.7 var(--body); }
+main { position: relative; z-index: 1; max-width: 1200px; margin: auto; padding: 0 36px 45px; }
+a { color: var(--gold); text-underline-offset: 4px; }
+p { max-width: 72ch; margin: 0 0 18px; }
+p:last-child { margin-bottom: 0; }
+h1,h2,h3 { font-family: var(--display); line-height: 1.2; }
+h1 { margin: 20px 0; font-size: clamp(3rem,6.2vw,5.25rem); letter-spacing: -.04em; line-height: 1.08; }
+h2 { font-size: clamp(1.6rem,2.4vw,2rem); margin: 0 0 20px; letter-spacing: -.025em; }
+h3 { font-size: 1.2rem; margin: 28px 0 13px; }
+ul,ol { padding-left: 22px; }
+li { margin-bottom: 8px; }
+button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 11px 18px; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); color: var(--text); font: 700 .88rem/1.5 var(--body); cursor: pointer; }
+button:hover { border-color: var(--gold); }
+button:disabled { opacity: .65; cursor: default; }
+:is(a,button,summary,input):focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+.site-nav { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 16px; padding: 23px 0; border-bottom: 1px solid var(--line); }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 700; }
+.brand svg { width: 30px; height: 30px; color: var(--gold); }
+.nav-right { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
+.nav-links { display: flex; gap: 20px; }
+.nav-links a { display: inline-flex; align-items: center; min-height: 32px; color: var(--muted); font-size: .85rem; text-decoration: none; }
+.scene-controls { display: flex; gap: 8px; }
+.scene-controls button { min-height: 36px; padding: 6px 11px; font-size: .75rem; background: var(--panel); }
+.hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 65px; align-items: center; padding: 48px 0 54px; }
+.hero-mark { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.hero-icon { font-size: 24px; line-height: 1; }
+.subtitle { font-size: .78rem; color: var(--gold); }
+.hero-copy > p { color: var(--muted); }
+.hero-copy > p:first-of-type { font-size: 1.08rem; color: var(--text); }
+.hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 22px; margin-top: 25px; }
+.hero-actions button { background: var(--red); border-color: var(--red); color: white; padding: 13px 20px; }
+.hero-actions a { font-size: .86rem; }
+.gift-vault { position: relative; isolation: isolate; margin: 35px 5px 16px; padding: 30px 24px 25px; border: 3px solid #d5b27b; border-radius: 13px; background: #8d3043; box-shadow: inset 0 0 0 5px #4f2434,8px 10px 0 var(--shadow); text-align: center; color: #fff3da; }
+.gift-vault::before { content: ""; position: absolute; z-index: -1; left: calc(50% - 23px); top: 0; bottom: 0; width: 46px; background: #b8955d; box-shadow: inset 3px 0 #f1d9a780,inset -3px 0 #765b39; }
+.gift-bow { position: absolute; left: calc(50% - 49px); top: -34px; width: 98px; height: 37px; border: 8px solid #d5b27b; border-radius: 50%; transform: rotate(-8deg); }
+.gift-bow::after { content: ""; position: absolute; inset: -8px; border: 8px solid #e6ca94; border-radius: 50%; transform: rotate(45deg); }
+.vault-seal { display: inline-flex; align-items: center; gap: 7px; color: #f5dfbd; font-size: .76rem; background: #652638; border: 1px solid #bd8f6c; border-radius: 3px; padding: 3px 10px; }
+.gift-vault h2 { font: 700 1.6rem/1.2 var(--display); margin: 21px auto; max-width: 15ch; padding: 13px 20px; border: 1px solid #d0ad73; border-radius: 4px; background: #f0dfb8; color: #493c2c; box-shadow: 0 2px 3px #00000030; }
+.safe-digits { display: flex; justify-content: center; gap: 6px; background: #27302f; border: 2px solid #bca47c; border-radius: 6px; padding: 11px; box-shadow: inset 0 4px 5px #00000050; }
+.safe-digit { display: grid; place-items: center; width: 34px; height: 42px; border: 1px solid #606d63; border-radius: 3px; background: #182923; color: #f3d9a2; font: 700 1.4rem/1 Consolas,monospace; }
+.vault-note { display: inline-block; font-size: .74rem; margin: 19px 0 0; background: #652638; padding: 3px 8px; }
+.panel,.mission { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 7px; padding: 30px; margin: 0 0 24px; }
+.briefing { display: grid; grid-template-columns: 1.1fr 1fr; gap: 38px; }
+.briefing-side { border-left: 1px solid var(--line); padding-left: 30px; }
+.briefing-side details { margin-top: 0; }
+.briefing-side h2 { font-size: 1.4rem; margin-top: 6px; }
+.briefing-side .notice { font-size: .85rem; }
+.notice { background: var(--surface); border-radius: 5px; padding: 17px 19px; margin: 18px 0; }
+.story { background: var(--story); color: var(--story-ink); padding: 17px 20px; border-left: 3px solid var(--gold); border-radius: 3px; margin-bottom: 23px; max-width: 76ch; }
+details { border: 1px solid var(--line); border-radius: 5px; padding: 0 17px; margin: 20px 0; background: var(--surface); }
+summary { cursor: pointer; font-weight: 700; font-size: .9rem; padding: 14px 0; }
+summary::marker { color: var(--gold); }
+details[open] { padding-bottom: 15px; }
+details[open] summary { margin-bottom: 8px; }
+.progress-panel { position: sticky; top: 10px; z-index: 6; padding: 18px 24px; margin: 0 0 24px; border: 1px solid #718981; border-radius: 7px; background: #16343a; color: #edf5f2; box-shadow: 0 5px 18px var(--shadow); display: grid; grid-template-columns: 1fr auto; gap: 10px 30px; align-items: center; }
+.progress-meta { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px 16px; }
+#progressText { font-size: .83rem; color: #c4d7d4; }
+.progress-track { height: 5px; background: #48636a; overflow: hidden; border-radius: 4px; margin-top: 13px; }
+#progress { height: 100%; width: 0%; background: #e0b779; transition: width .3s ease; }
+.digits { display: flex; gap: 6px; }
+.digit { width: 35px; height: 40px; display: grid; place-items: center; background: #0a242b; border: 1px solid #728982; border-radius: 4px; color: #f0ce92; font: 700 1.2rem/1 Consolas,monospace; }
+.mission { border-top: 3px solid var(--red); padding: 32px; }
+.mission-number { margin-bottom: 10px; font-size: .75rem; color: var(--gold); font-weight: 700; letter-spacing: .03em; }
+.mission.is-complete { border-top-color: var(--success); }
+.mission > p,.mission > ol,.mission > ul { max-width: 72ch; }
+.mission > details { max-width: 76ch; }
+.command { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 9px 16px; align-items: center; padding: 15px 18px; margin: 18px 0; border: 1px solid #4b6970; border-radius: 6px; background: var(--terminal); color: #bee8dc; max-width: 80ch; }
+.command::before { content: "Príkazový riadok / CMD"; grid-column: 1 / -1; color: #9ab9bb; font: .67rem/1.5 var(--body); padding-bottom: 7px; border-bottom: 1px solid #38535a; }
+.command.powershell::before { content: "PowerShell"; }
+.command code { min-width: 0; font: .9rem/1.8 Consolas,"Courier New",monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.copy { background: #2b4951; border-color: #52717a; color: #e5f1ee; padding: 7px 12px; min-height: 36px; font-size: .74rem; }
+.question { margin-top: 30px; font-weight: 700; }
+.option { display: flex; align-items: baseline; gap: 11px; max-width: 76ch; cursor: pointer; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); padding: 13px 16px; margin: 10px 0; font-size: .94rem; }
+.option:hover { border-color: var(--gold); }
+.option:has(input:checked) { border-color: var(--gold); box-shadow: inset 3px 0 var(--gold); }
+.option:has(input:disabled) { cursor: default; }
+.option input { flex: none; margin: 0; accent-color: var(--red); width: 16px; height: 16px; }
+.mission > button[onclick^="check"] { margin-top: 10px; background: var(--red); border-color: var(--red); color: white; }
+.feedback { margin-top: 15px; font-weight: 700; max-width: 72ch; }
+.feedback:empty { margin: 0; }
+.success { color: var(--success); }
+.error { color: var(--error); }
+.reward { margin-top: 20px; padding: 15px 20px; background: var(--surface); border: 1px solid var(--success); border-radius: 5px; color: var(--success); max-width: 76ch; }
+.reward strong { display: inline-block; margin-left: 10px; font: 700 1.8rem/1.2 Consolas,monospace; }
+.locked { padding: 15px 22px; margin: 13px 0; border: 1px dashed var(--line); border-radius: 5px; color: var(--muted); background: transparent; font-size: .9rem; }
+.table-wrap { overflow-x: auto; max-width: 80ch; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; font-size: .87rem; }
+th,td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-size: .77rem; background: var(--surface); }
+.downloads { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0; }
+#final { text-align: center; border: 2px solid var(--gold); padding-block: 36px; }
+#final p { margin-inline: auto; }
+#finalCode { padding: 13px 15px; width: 270px; max-width: 100%; border: 1px solid var(--gold); border-radius: 5px; background: var(--terminal); color: #f5d399; font: 700 1.75rem/1.5 Consolas,monospace; letter-spacing: .2em; text-align: center; margin: 20px 0; }
+#final button { background: var(--red); border-color: var(--red); color: white; }
+#victory { padding: 38px; text-align: center; border: 2px solid var(--gold); background: var(--panel); }
+#victory h1 { font-size: clamp(2.2rem,4vw,3.8rem); }
+#victory h2 { font-size: 1.3rem; }
+#victory p { margin-inline: auto; }
+.page-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 15px; padding: 23px 0 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .8rem; }
+.page-footer a { color: var(--muted); }
+#snowflakes { pointer-events: none; }
+.snow-lane { position: fixed; top: 0; bottom: 0; width: var(--snow-gutter); z-index: 2; overflow: hidden; pointer-events: none; contain: strict; }
+.snow-lane.left { left: 0; }
+.snow-lane.right { right: 0; }
+.snow { position: absolute; top: -30px; color: var(--snow-color); opacity: .6; line-height: 1; animation: fall linear infinite; will-change: transform; }
+@keyframes fall { to { transform: translate3d(5px,calc(100vh + 60px),0) rotate(150deg); } }
+html[data-snow="off"] #snowflakes { display: none; }
+[hidden] { display: none !important; }
+@media(max-width:900px) {
+  .hero { gap: 30px; }
+  .briefing { grid-template-columns: 1fr; gap: 30px; }
+  .briefing-side { border-left: 0; border-top: 1px solid var(--line); padding: 26px 0 0; }
+  .briefing-side h2 { margin-top: 5px; }
+}
+@media(max-width:640px) {
+  html { scroll-padding-top: 200px; }
+  main { padding: 0 16px 30px; }
+  .site-nav { gap: 13px; padding: 18px 0; }
+  .nav-right { gap: 13px; width: 100%; }
+  .nav-links { gap: 20px; }
+  .scene-controls { width: 100%; }
+  .scene-controls button { min-height: 38px; }
+  .hero { grid-template-columns: 1fr; padding: 25px 0 36px; gap: 35px; }
+  h1 { font-size: clamp(2.8rem,11vw,4rem); }
+  .gift-vault { margin: 15px 7px 0 0; padding: 24px 16px; }
+  .gift-vault h2 { font-size: 1.45rem; }
+  .safe-digits { gap: 5px; padding: 10px; }
+  .safe-digit { width: 30px; height: 39px; }
+  .panel,.mission { padding: 24px 18px; }
+  .progress-panel { top: 6px; padding: 14px 16px; grid-template-columns: 1fr; gap: 13px; }
+  .progress-meta b { font-size: .88rem; }
+  .digits { justify-content: space-between; }
+  .digit { width: 35px; height: 36px; }
+  .command { padding: 14px 12px; grid-template-columns: 1fr; }
+  .command code { font-size: .79rem; }
+  .command .copy { justify-self: start; }
+  .option { padding: 12px; font-size: .88rem; }
+  .mission h2 { font-size: 1.5rem; }
+  .mission-number { letter-spacing: 0; font-size: .65rem; }
+  .reward strong { margin-left: 6px; }
+  table { font-size: .77rem; }
+  th,td { padding: 10px 7px; }
+  #victory { padding: 28px 18px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  #snowflakes { display: none; }
+}
+@media print {
+  .site-nav,.hero-actions,.progress-panel,#snowflakes,.copy { display: none; }
+  body,.panel,.mission { background: white; color: black; }
+  main { max-width: none; padding: 0; }
+  .panel,.mission { margin-block: 20px; }
+}
+
+.victory-title { color:var(--gold); }
+</style>
+</head>
+<body>
+
+<div id="snowflakes" aria-hidden="true"><div class="snow-lane left"></div><div class="snow-lane right"></div></div>
+
+<main>
+
+<nav class="site-nav" aria-label="Navigácia aktivity"><a class="brand" href="/" aria-label="pvalo.site, úvodná stránka"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 13h22v13H4zM2 8h26v5H2zM15 8v18M15 8C7-1 3 6 9 8h6Zm0 0c8-9 12-2 6 0h-6Z"/></svg>Záchranné centrum / Windows</a><div class="nav-right"><div class="nav-links"><a href="#briefing">Pravidlá a príprava</a><a href="#game">Misie</a></div><div class="scene-controls" role="group" aria-label="Vzhľad a sneh"><button type="button" id="themeToggle">Svetlý režim</button><button type="button" id="snowToggle" aria-pressed="true">Sneh: zapnutý</button></div></div></nav>
+<header class="hero"><div class="hero-copy"><div class="hero-mark"><div class="hero-icon" aria-hidden="true">🎅🏻</div><div class="subtitle">SEVERNÝ PÓL • IT ODDELENIE</div></div><h1>Operácia:<br>Zachráň Vianoce</h1><p>🎄 Vianočná IT Escape Room 🎄</p><p>6 misií • 45 minút • 1 tajný kód</p><div class="hero-actions"><button onclick="startGame(this)">🎄 Začať misiu</button><a href="#briefing">Ako sa pripraviť</a></div></div><aside class="gift-vault" aria-label="Uzamknutý zoznam darčekov"><span class="gift-bow" aria-hidden="true"></span><span class="vault-seal" id="vaultStatus">Uzamknuté</span><h2>Santov zoznam darčekov</h2><div class="safe-digits" aria-hidden="true"><span class="safe-digit">?</span><span class="safe-digit">?</span><span class="safe-digit">?</span><span class="safe-digit">?</span><span class="safe-digit">?</span><span class="safe-digit">?</span></div><p class="vault-note">Za každú misiu jedna číslica.</p></aside></header>
+
+<section class="panel briefing" id="briefing"><div><h2>🚨 Čo sa stalo?</h2>
+    <p>
+        Na severnom póle nastala katastrofa!
+        Grinch sa pokúsil narušiť Santov počítačový systém
+        a zamkol digitálny zoznam vianočných darčekov.
+    </p>
+    <p>
+        Santa potrebuje tím mladých IT technikov,
+        ktorí dokážu preskúmať operačný systém,
+        odhaliť podozrivé súbory a preveriť komunikáciu počítača.
+    </p>
+    <p>
+        Za každú splnenú misiu získaš jednu číslicu.
+        Všetkých šesť číslic vytvorí kód,
+        ktorý odomkne Santov zoznam darčekov.
+    </p></div><div class="briefing-side"><details open><summary>📋 Pravidlá hry</summary>
+    <ul>
+        <li>Pracuj samostatne alebo vo dvojici.</li>
+        <li>Misie rieš postupne.</li>
+        <li>Príkazy si môžeš kopírovať.</li>
+        <li>Ak nevieš pokračovať, otvor nápovedu.</li>
+        <li>Nemeň nastavenia školského počítača.</li>
+        <li>Nezatváraj cudzie ani systémové procesy.</li>
+        <li>Nepotrebuješ administrátorské heslo.</li>
+    </ul>
+
+    </details><details><summary>💻 Ako otvoriť príkazový riadok?</summary>
+    <ol>
+        <li>Stlač klávesy <b>Win + R</b>.</li>
+        <li>Napíš <b>cmd</b>.</li>
+        <li>Stlač Enter.</li>
+        <li>Do otvoreného okna vlož zadaný príkaz.</li>
+        <li>Stlač Enter a pozoruj výsledok.</li>
+    </ol>
+
+    <div class="notice">
+        <b>Príkazový riadok (CMD)</b> umožňuje komunikovať
+        s operačným systémom pomocou textových príkazov.
+        Dnes budeme informácie najmä získavať a analyzovať,
+        nie meniť systémové nastavenia.
+    </div>
+
+    
+</details></div></section>
+
+<div class="progress-panel" id="progressPanel" hidden><div class="progress-copy"><div class="progress-meta"><b>Postup záchrannej operácie</b><div id="progressText">0 zo 6 misií</div></div><div class="progress-track" id="progressTrack" role="progressbar" aria-label="Postup záchrannej operácie" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><div id="progress"></div></div></div><div class="digits" aria-label="Získané číslice tajného kódu"><div class="digit">?</div><div class="digit">?</div><div class="digit">?</div><div class="digit">?</div><div class="digit">?</div><div class="digit">?</div></div></div>
+
+<div id="game" hidden>
+
+<!-- MISIA 1 -->
+
+<section class="mission" id="mission1">
+    <div class="mission-number">MISIA 01 • POUŽÍVATELIA</div>
+    <h2>🪪 Tajná identita škriatka</h2>
+
+    <div class="story">
+        Na prístup do IT oddelenia severného pólu
+        musíš najskôr overiť svoju digitálnu identitu.
+    </div>
+
+    <h3>Čo je používateľské konto?</h3>
+    <p>
+        Operačný systém rozlišuje jednotlivých používateľov
+        pomocou používateľských účtov. Každý účet môže mať
+        vlastné súbory, nastavenia a oprávnenia.
+    </p>
+
+    <h3>Praktická úloha</h3>
+
+    <p>1. Otvor CMD a zadaj nasledujúci príkaz:</p>
+
+    <div class="command">
+        <code>whoami</code>
+        <button class="copy" onclick="copyCommand(this)">Kopírovať</button>
+    </div>
+
+    <p>2. Pozri si názov svojho používateľského účtu.</p>
+
+    <p>3. Zadaj ďalší príkaz:</p>
+
+    <div class="command">
+        <code>hostname</code>
+        <button class="copy" onclick="copyCommand(this)">Kopírovať</button>
+    </div>
+
+    <p>4. Porovnaj oba výsledky. Sú rovnaké?</p>
+
+    <details>
+        <summary>💡 Nápoveda</summary>
+        <p>
+            Príkaz hostname zisťuje názov zariadenia.
+            Whoami zisťuje identitu aktuálneho používateľa.
+        </p>
+    </details>
+
+    <p class="question">
+        Ktorý príkaz zistí, pod akým používateľským účtom pracuješ?
+    </p>
+
+    <label class="option">
+        <input type="radio" name="q1" value="a"> hostname
+    </label>
+    <label class="option">
+        <input type="radio" name="q1" value="b"> whoami
+    </label>
+    <label class="option">
+        <input type="radio" name="q1" value="c"> ping
+    </label>
+
+    <button onclick="check(1,'b','2',this)">Overiť odpoveď</button>
+    <div class="feedback" aria-live="polite"></div>
+    <div class="reward" hidden></div>
+</section>
+
+<!-- MISIA 2 -->
+
+<div class="locked" id="lock2">🔒 Misia 2 – Falošný darček</div>
+
+<section class="mission" id="mission2" hidden>
+    <div class="mission-number">MISIA 02 • SÚBORY</div>
+    <h2>🎁 Falošný darček</h2>
+
+    <div class="story">
+        Grinch poslal škriatkom súbor, ktorý sa tvári
+        ako obyčajný dokument s vianočnými darčekmi.
+        V skutočnosti môže ísť o spustiteľný program.
+    </div>
+
+    <h3>Čo je prípona súboru?</h3>
+    <p>
+        Prípona je časť názvu súboru za poslednou bodkou.
+        Pomáha nám identifikovať typ súboru.
+    </p>
+
+    <div class="table-wrap">
+        <table>
+            <tr><th>Prípona</th><th>Typ súboru</th></tr>
+            <tr><td>.txt</td><td>Textový súbor</td></tr>
+            <tr><td>.jpg</td><td>Obrázok</td></tr>
+            <tr><td>.pdf</td><td>Dokument</td></tr>
+            <tr><td>.exe</td><td>Spustiteľný program</td></tr>
+            <tr><td>.zip</td><td>Archív</td></tr>
+        </table>
+    </div>
+
+    <h3>Praktická úloha</h3>
+    <p>
+        Otvor Prieskumníka súborov pomocou Win + E.
+        Nájdi ľubovoľný svoj dokument a cez pravé tlačidlo
+        myši otvor jeho vlastnosti. Pozri si typ súboru.
+    </p>
+
+    <p>
+        Nasledujúce názvy predstavujú fiktívne prílohy,
+        ktoré dostali škriatkovia. Nejde o skutočné súbory.
+    </p>
+
+    <details>
+        <summary>💡 Nápoveda</summary>
+        <p>
+            Súbor môže mať v názve viacero bodiek.
+            Rozhodujúca je posledná prípona.
+        </p>
+    </details>
+
+    <p class="question">
+        Ktorý súbor je najpodozrivejší?
+    </p>
+
+    <label class="option">
+        <input type="radio" name="q2" value="a"> darceky.pdf
+    </label>
+    <label class="option">
+        <input type="radio" name="q2" value="b"> sob.jpg
+    </label>
+    <label class="option">
+        <input type="radio" name="q2" value="c"> zoznam.pdf.exe
+    </label>
+    <label class="option">
+        <input type="radio" name="q2" value="d"> vianoce.txt
+    </label>
+
+    <button onclick="check(2,'c','4',this)">Overiť odpoveď</button>
+    <div class="feedback" aria-live="polite"></div>
+    <div class="reward" hidden></div>
+</section>
+
+<!-- MISIA 3 -->
+
+<div class="locked" id="lock3">🔒 Misia 3 – Zmiznutý škriatok</div>
+
+<section class="mission" id="mission3" hidden>
+    <div class="mission-number">MISIA 03 • PROCESY</div>
+    <h2>🔍 Zmiznutý škriatok</h2>
+
+    <div class="story">
+        Santa potrebuje zistiť, ktoré programy práve
+        pracujú na jeho počítači. Jeden škriatok totiž
+        zmizne vždy, keď zatvoríme jeho aplikáciu.
+    </div>
+
+    <h3>Čo je proces?</h3>
+    <p>
+        Program je uložený v počítači.
+        Proces je jeho práve spustená inštancia.
+        Každý proces má identifikátor nazývaný PID.
+    </p>
+
+    <h3>Praktická úloha</h3>
+    <ol>
+        <li>Otvor Poznámkový blok (Notepad).</li>
+        <li>Napíš doň „Zachránim Vianoce!“.</li>
+        <li>Stlač Ctrl + Shift + Esc.</li>
+        <li>V Správcovi úloh nájdi Poznámkový blok.</li>
+        <li>Zatvor Poznámkový blok bežným spôsobom.</li>
+        <li>Pozoruj, čo sa stalo v Správcovi úloh.</li>
+    </ol>
+
+    <p>Zoznam procesov môžeš zobraziť aj pomocou CMD:</p>
+
+    <div class="command">
+        <code>tasklist</code>
+        <button class="copy" onclick="copyCommand(this)">Kopírovať</button>
+    </div>
+
+    <details>
+        <summary>💡 Nápoveda</summary>
+        <p>
+            Zatvorením programu ho neodinštaluješ.
+            Jeho spustený proces sa zvyčajne ukončí.
+        </p>
+    </details>
+
+    <p class="question">
+        Čo znamená skratka PID?
+    </p>
+
+    <label class="option">
+        <input type="radio" name="q3" value="a"> Identifikátor procesu
+    </label>
+    <label class="option">
+        <input type="radio" name="q3" value="b"> IP adresa počítača
+    </label>
+    <label class="option">
+        <input type="radio" name="q3" value="c"> Heslo používateľa
+    </label>
+
+    <button onclick="check(3,'a','1',this)">Overiť odpoveď</button>
+    <div class="feedback" aria-live="polite"></div>
+    <div class="reward" hidden></div>
+</section>
+
+<!-- MISIA 4 -->
+
+<div class="locked" id="lock4">🔒 Misia 4 – Tajná komunikácia</div>
+
+<section class="mission" id="mission4" hidden>
+    <div class="mission-number">MISIA 04 • SIEŤ</div>
+    <h2>📡 Tajná komunikácia</h2>
+
+    <div class="story">
+        Santov počítač komunikuje s ďalšími zariadeniami.
+        Musíš zistiť, ako operačný systém zobrazuje
+        aktuálne sieťové spojenia.
+    </div>
+
+    <h3>Čo je sieťové spojenie?</h3>
+    <p>
+        Keď používaš internet, aplikácie môžu nadväzovať
+        spojenia s ďalšími zariadeniami a servermi.
+        Windows ich dokáže zobraziť pomocou príkazu netstat.
+    </p>
+
+    <h3>Praktická úloha</h3>
+
+    <p>1. Otvor CMD a zadaj:</p>
+
+    <div class="command">
+        <code>netstat -ano</code>
+        <button class="copy" onclick="copyCommand(this)">Kopírovať</button>
+    </div>
+
+    <p>2. Pozri si výslednú tabuľku.</p>
+    <p>3. Skús nájsť spojenie v stave ESTABLISHED.</p>
+
+    <div class="notice">
+        <b>LISTENING:</b> služba čaká na spojenie.<br>
+        <b>ESTABLISHED:</b> TCP spojenie je nadviazané.<br>
+        <b>PID:</b> identifikátor procesu, ktorému spojenie patrí.
+    </div>
+
+    <p>
+        Ak takéto spojenie nenájdeš, použi nasledujúci
+        ukážkový výpis so simulovanými údajmi.
+    </p>
+
+    <div class="table-wrap">
+        <table>
+            <tr>
+                <th>Protokol</th>
+                <th>Vzdialená adresa</th>
+                <th>Stav</th>
+                <th>PID</th>
+            </tr>
+            <tr>
+                <td>TCP</td>
+                <td>0.0.0.0:0</td>
+                <td>LISTENING</td>
+                <td>840</td>
+            </tr>
+            <tr>
+                <td>TCP</td>
+                <td>192.0.2.25:443</td>
+                <td>ESTABLISHED</td>
+                <td>2516</td>
+            </tr>
+            <tr>
+                <td>TCP</td>
+                <td>192.0.2.30:443</td>
+                <td>TIME_WAIT</td>
+                <td>0</td>
+            </tr>
+        </table>
+    </div>
+
+    <details>
+        <summary>💡 Nápoveda</summary>
+        <p>
+            Established znamená nadviazané.
+            Hľadaj spojenie, ktoré už bolo vytvorené.
+            Samotné spojenie nie je dôkazom útoku.
+        </p>
+    </details>
+
+    <p class="question">
+        Ktorý stav označuje nadviazané TCP spojenie?
+    </p>
+
+    <label class="option">
+        <input type="radio" name="q4" value="a"> LISTENING
+    </label>
+    <label class="option">
+        <input type="radio" name="q4" value="b"> ESTABLISHED
+    </label>
+    <label class="option">
+        <input type="radio" name="q4" value="c"> TIME_WAIT
+    </label>
+
+    <button onclick="check(4,'b','2',this)">Overiť odpoveď</button>
+    <div class="feedback" aria-live="polite"></div>
+    <div class="reward" hidden></div>
+</section>
+
+<!-- MISIA 5 -->
+
+<div class="locked" id="lock5">🔒 Misia 5 – Vianočná ochrana</div>
+
+<section class="mission" id="mission5" hidden>
+    <div class="mission-number">MISIA 05 • BEZPEČNOSŤ</div>
+    <h2>🛡️ Vianočná ochrana</h2>
+
+    <div class="story">
+        Grinch rozoslal škriatkom podozrivé správy.
+        Santa potrebuje vedieť, ako pred podobnými
+        hrozbami chrániť svoj operačný systém.
+    </div>
+
+    <h3>Tri dôležité pojmy</h3>
+
+    <div class="notice">
+        <b>Antivírus</b> – pomáha rozpoznávať a blokovať
+        škodlivý softvér.
+        <br><br>
+        <b>Firewall</b> – kontroluje sieťovú komunikáciu
+        podľa nastavených pravidiel.
+        <br><br>
+        <b>Phishing</b> – podvod, ktorého cieľom je
+        vylákať citlivé informácie, napríklad heslo.
+    </div>
+
+    <h3>Praktická úloha</h3>
+    <ol>
+        <li>Otvor ponuku Štart.</li>
+        <li>Vyhľadaj Zabezpečenie Windows.</li>
+        <li>Pozri si dostupné kategórie zabezpečenia.</li>
+        <li>Nájdi ochranu pred vírusmi a firewall.</li>
+    </ol>
+
+    <p>
+        Nič nevypínaj ani nemeň. Ak je prístup zablokovaný
+        školskou politikou, pokračuj pomocou vysvetlení vyššie.
+    </p>
+
+    <h3>📩 Zachytená podozrivá správa</h3>
+
+    <div class="story">
+        <b>Od:</b> darceky@vianocna-vyhra.example<br>
+        <b>Predmet:</b> VYHRAL SI NOVÝ IPHONE!<br><br>
+        Gratulujeme! Do 5 minút musíš potvrdiť svoju
+        výhru. Pošli nám používateľské meno a heslo
+        do svojho školského účtu.
+    </div>
+
+    <details>
+        <summary>💡 Nápoveda</summary>
+        <p>
+            Legitímna súťaž nepotrebuje heslo
+            do tvojho školského účtu. Podozrivá je
+            aj snaha prinútiť ťa konať okamžite.
+        </p>
+    </details>
+
+    <p class="question">
+        O aký typ hrozby ide v tomto prípade?
+    </p>
+
+    <label class="option">
+        <input type="radio" name="q5" value="a"> Aktualizácia systému
+    </label>
+    <label class="option">
+        <input type="radio" name="q5" value="b"> Kompresia súborov
+    </label>
+    <label class="option">
+        <input type="radio" name="q5" value="c"> Phishing
+    </label>
+
+    <button onclick="check(5,'c','2',this)">Overiť odpoveď</button>
+    <div class="feedback" aria-live="polite"></div>
+    <div class="reward" hidden></div>
+</section>
+
+<!-- MISIA 6 -->
+
+<div class="locked" id="lock6">🔒 Misia 6 – Pozmenený zoznam</div>
+
+<section class="mission" id="mission6" hidden>
+    <div class="mission-number">MISIA 06 • INTEGRITA DÁT</div>
+    <h2>📜 Kto pozmenil zoznam darčekov?</h2>
+
+    <div class="story">
+        Ostali nám tri verzie Santovho zoznamu darčekov.
+        Súbor A je originál. Grinch jeden z ďalších
+        dvoch súborov pozmenil.
+        Musíš zistiť, ktorý.
+    </div>
+
+    <h3>Čo je hash?</h3>
+    <p>
+        Hash je digitálny odtlačok obsahu súboru.
+        Ak sa obsah súboru zmení, spravidla sa zmení
+        aj jeho hash.
+    </p>
+    <p>
+        Hashovanie sa používa napríklad pri kontrole,
+        či súbor nebol poškodený alebo pozmenený.
+    </p>
+
+    <h3>Praktická úloha</h3>
+
+    <p>1. Stiahni všetky tri bezpečné textové súbory.</p>
+
+    <div class="downloads">
+        <button onclick="downloadFile('A')">⬇ Súbor A</button>
+        <button onclick="downloadFile('B')">⬇ Súbor B</button>
+        <button onclick="downloadFile('C')">⬇ Súbor C</button>
+    </div>
+
+    <p>
+        2. Otvor priečinok, do ktorého sa súbory stiahli,
+        najčastejšie Stiahnuté súbory.
+    </p>
+
+    <p>
+        3. Klikni do adresného riadka Prieskumníka,
+        napíš <b>powershell</b> a stlač Enter.
+    </p>
+
+    <p>4. Spusti nasledujúci príkaz:</p>
+
+    <div class="command powershell">
+        <code>Get-FileHash -Path santa_A.txt,santa_B.txt,santa_C.txt</code>
+        <button class="copy" onclick="copyCommand(this)">Kopírovať</button>
+    </div>
+
+    <p>5. Porovnaj výsledné hodnoty v stĺpci Hash.</p>
+
+    <details>
+        <summary>💡 Ako porovnať výsledky?</summary>
+        <p>
+            Súbory s rovnakým obsahom majú rovnaký hash.
+            Hľadaj súbor, ktorého hodnota sa odlišuje
+            od originálneho súboru A.
+        </p>
+    </details>
+
+    <details>
+        <summary>🔧 PowerShell nefunguje?</summary>
+        <p>
+            Otvor všetky tri súbory v Poznámkovom bloku
+            a porovnaj ich obsah ručne.
+            Zistíš, ktorý zoznam bol pozmenený.
+        </p>
+    </details>
+
+    <p class="question">
+        Ktorý súbor Grinch pozmenil oproti originálu A?
+    </p>
+
+    <label class="option">
+        <input type="radio" name="q6" value="a"> Súbor B
+    </label>
+    <label class="option">
+        <input type="radio" name="q6" value="b"> Súbor C
+    </label>
+    <label class="option">
+        <input type="radio" name="q6" value="c"> Oba súbory
+    </label>
+
+    <button onclick="check(6,'a','6',this)">Overiť odpoveď</button>
+    <div class="feedback" aria-live="polite"></div>
+    <div class="reward" hidden></div>
+</section>
+
+<!-- FINÁLE -->
+
+<section class="panel" id="final" hidden>
+    <div style="font-size:75px">🔐🎁</div>
+    <h2>Posledná prekážka</h2>
+    <p>
+        Získal si všetkých šesť číslic.
+        Zadaj ich v správnom poradí a odomkni
+        Santov zoznam darčekov!
+    </p>
+
+    <input id="finalCode"
+           maxlength="6"
+           inputmode="numeric"
+           autocomplete="off"
+           aria-label="Šesťmiestny tajný kód"
+           placeholder="000000">
+
+    <br>
+    <button onclick="unlockGift()">🔓 Odomknúť darček</button>
+    <div id="finalFeedback" class="feedback" aria-live="polite"></div>
+</section>
+
+<section class="panel" id="victory" hidden>
+    <div style="font-size:90px">🎄</div>
+    <h1>Vianoce sú zachránené!</h1>
+    <p>🏆 Úspešne si splnil všetkých šesť IT misií.</p>
+    <h2>SANTA TI UDEĽUJE TITUL</h2>
+    <h1 class="victory-title">IT ŠKRIATOK ROKA</h1>
+
+    <p>
+        Overil si používateľské konto, rozpoznal podozrivý
+        súbor, preskúmal procesy, analyzoval sieťové spojenia,
+        odhalil phishing a skontroloval integritu dát.
+    </p>
+
+    <h2>Veselé Vianoce a šťastný nový rok! 🎅🏻</h2>
+    <p>Teraz si môžeš zaslúžene oddýchnuť.</p>
+</section>
+
+</div>
+<footer class="page-footer"><span>Operácia: Zachráň Vianoce / Windows a PowerShell</span><a href="/">Späť na úvodnú obrazovku</a></footer>
+</main>
+
+<script>
+const completed = new Set();
+
+function startGame(button) {
+    document.getElementById('game').hidden = false;
+    document.getElementById('progressPanel').hidden = false;
+    button.disabled = true;
+    button.textContent = '✓ Misia začatá';
+    document.getElementById('mission1')
+        .scrollIntoView({ behavior: 'smooth' });
+}
+
+async function copyCommand(button) {
+    const command = button.parentElement
+        .querySelector('code').textContent.trim();
+
+    try {
+        await navigator.clipboard.writeText(command);
+    } catch (error) {
+        const temp = document.createElement('textarea');
+        temp.value = command;
+        document.body.appendChild(temp);
+        temp.select();
+
+        const copied = document.execCommand('copy');
+        temp.remove();
+
+        if (!copied) {
+            button.textContent = 'Označ a kopíruj ručne';
+            return;
+        }
+    }
+
+    button.textContent = '✓ Skopírované';
+
+    setTimeout(() => {
+        button.textContent = 'Kopírovať';
+    }, 1500);
+}
+
+function check(number, correct, digit, button) {
+    if (completed.has(number)) return;
+
+    const mission = document.getElementById('mission' + number);
+    const selected = mission.querySelector(
+        'input[name="q' + number + '"]:checked'
+    );
+    const feedback = mission.querySelector('.feedback');
+    const reward = mission.querySelector('.reward');
+
+    if (!selected) {
+        feedback.className = 'feedback error';
+        feedback.textContent = 'Najskôr vyber odpoveď.';
+        return;
+    }
+
+    if (selected.value !== correct) {
+        feedback.className = 'feedback error';
+        feedback.textContent =
+            '❌ Zatiaľ nesprávne. Pozri si vysvetlenie alebo nápovedu.';
+        return;
+    }
+
+    completed.add(number);
+
+    feedback.className = 'feedback success';
+    feedback.textContent = '✅ Správne! Misia splnená.';
+
+    reward.hidden = false;
+    reward.innerHTML =
+        'Získaná číslica tajného kódu: <strong>' +
+        digit + '</strong>';
+
+    mission.querySelectorAll('input').forEach(input => {
+        input.disabled = true;
+    });
+
+    button.disabled = true;
+
+    document.querySelectorAll('.digit')[number - 1]
+        .textContent = digit;
+
+    document.getElementById('progress').style.width =
+        (completed.size / 6 * 100) + '%';
+
+    document.getElementById('progressText').textContent =
+        completed.size + ' zo 6 misií';
+
+    const next = number < 6
+        ? document.getElementById('mission' + (number + 1))
+        : document.getElementById('final');
+
+    if (number < 6) {
+        document.getElementById('lock' + (number + 1))
+            .hidden = true;
+    }
+
+    next.hidden = false;
+
+    const continueButton = document.createElement('button');
+    continueButton.textContent = 'Pokračovať →';
+    continueButton.style.marginTop = '16px';
+    continueButton.onclick = () => {
+        next.scrollIntoView({ behavior: 'smooth' });
+    };
+
+    mission.appendChild(continueButton);
+}
+
+function downloadFile(letter) {
+    const original =
+        'SANTOV ZOZNAM DARCEKOV\n' +
+        'Adam - kniha\n' +
+        'Emma - stavebnica\n' +
+        'Martin - sluchadla\n' +
+        'Sofia - spolocenska hra\n';
+
+    const modified = original.replace(
+        'Martin - sluchadla',
+        'Martin - uhlie'
+    );
+
+    const content = letter === 'B' ? modified : original;
+
+    const blob = new Blob([content], {
+        type: 'text/plain;charset=utf-8'
+    });
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+
+    link.href = url;
+    link.download = 'santa_' + letter + '.txt';
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function unlockGift() {
+    const code = document.getElementById('finalCode')
+        .value.trim();
+    const feedback = document.getElementById('finalFeedback');
+
+    if (completed.size !== 6) {
+        feedback.textContent = 'Najskôr splň všetky misie.';
+        return;
+    }
+
+    if (code === '241226') {
+        document.getElementById('final').hidden = true;
+        document.getElementById('victory').hidden = false;
+
+        document.getElementById('victory')
+            .scrollIntoView({ behavior: 'smooth' });
+    } else {
+        feedback.className = 'feedback error';
+        feedback.textContent =
+            '❌ Nesprávny kód. Skontroluj poradie číslic.';
+    }
+}
+
+document.getElementById('finalCode')
+    .addEventListener('keydown', event => {
+        if (event.key === 'Enter') unlockGift();
+    });
+
+for (let i = 0; i < 35; i++) {
+    const snow = document.createElement('span');
+    snow.className = 'snow';
+    snow.textContent = '❄';
+    snow.style.left = Math.random() * 75 + '%';
+    snow.style.fontSize = (8 + Math.random() * 16) + 'px';
+    snow.style.animationDuration =
+        (8 + Math.random() * 12) + 's';
+    snow.style.animationDelay =
+        (-Math.random() * 20) + 's';
+
+    document.querySelectorAll('.snow-lane')[i % 2].appendChild(snow);
+}
+</script>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const theme = document.getElementById('themeToggle');
+  const snow = document.getElementById('snowToggle');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const read = key => { try { return localStorage.getItem(key); } catch { return null; } };
+  const save = (key,value) => { try { localStorage.setItem(key,value); } catch {} };
+  let snowPreference = read('czos-snow');
+  const showTheme = () => { theme.textContent = root.dataset.theme === 'light' ? 'Tmavý režim' : 'Svetlý režim'; };
+  theme.onclick = () => {
+    root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+    save('czos-theme',root.dataset.theme);
+    showTheme();
+  };
+  const showSnow = () => {
+    const enabled = !reduced.matches && snowPreference !== 'off';
+    root.dataset.snow = enabled ? 'on' : 'off';
+    snow.setAttribute('aria-pressed',String(enabled));
+    snow.textContent = enabled ? 'Sneh: zapnutý' : 'Sneh: vypnutý';
+    snow.disabled = reduced.matches;
+    snow.title = reduced.matches ? 'Sneh je vypnutý podľa nastavenia obmedzenia pohybu v zariadení.' : 'Zapnúť alebo vypnúť padajúci sneh';
+  };
+  snow.onclick = () => {
+    snowPreference = root.dataset.snow === 'on' ? 'off' : 'on';
+    save('czos-snow',snowPreference);
+    showSnow();
+  };
+  reduced.addEventListener('change',showSnow);
+  const updateView = () => {
+    const digits = [...document.querySelectorAll('.digit')];
+    document.querySelectorAll('.safe-digit').forEach((slot,index) => { slot.textContent = digits[index].textContent; });
+    document.querySelectorAll('.mission').forEach((mission,index) => { mission.classList.toggle('is-complete',completed.has(index+1)); });
+    document.getElementById('progressTrack').setAttribute('aria-valuenow',String(completed.size));
+    document.getElementById('progressTrack').setAttribute('aria-valuetext',completed.size+' zo 6 misií');
+    document.getElementById('vaultStatus').textContent = document.getElementById('victory').hidden ? 'Uzamknuté' : 'Odomknuté';
+  };
+  const originalCheck = check;
+  check = function (...args) { originalCheck(...args); updateView(); };
+  const originalUnlock = unlockGift;
+  unlockGift = function (...args) { originalUnlock(...args); updateView(); };
+  showTheme();
+  showSnow();
+  updateView();
+})();
+
+</script>
+</body>
+</html>
